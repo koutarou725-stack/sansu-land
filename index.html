@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="さんすうランド">
+  <title>たのしい さんすうランド（5さい〜）</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FF8FA3'/%3E%3Ctext x='50' y='66' font-size='58' text-anchor='middle'%3E🐰%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FF8FA3'/%3E%3Ctext x='90' y='118' font-size='100' text-anchor='middle'%3E🐰%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Decorative floating background shapes -->
+    <div class="bg-decor" aria-hidden="true">
+      <span class="cloud cloud-1">☁️</span>
+      <span class="cloud cloud-2">☁️</span>
+      <span class="sparkle sparkle-1">✨</span>
+      <span class="sparkle sparkle-2">🌸</span>
+      <span class="sparkle sparkle-3">⭐</span>
+    </div>
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="screen-home" class="screen screen--active" aria-label="ホームがめん">
+      <header class="top-bar">
+        <div class="status-pills">
+          <button id="btn-buddy-switch" class="pill-btn pill-btn--buddy" type="button" aria-label="おともだちをかえる">
+            <span id="home-buddy-emoji" class="buddy-emoji">🐰</span>
+            <span id="home-buddy-name">うさちゃん</span>
+          </button>
+          <div class="stat-pill" title="もっているほし">
+            <span class="stat-icon">⭐</span>
+            <span id="stat-stars">0</span>
+            <span class="stat-unit">こ</span>
+          </div>
+          <div id="stat-streak-pill" class="stat-pill stat-pill--streak" title="きょうのスタンプ">
+            <span class="stat-icon">🌸</span>
+            <span id="stat-streak">0にち</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="btn-sound-toggle" class="icon-circle-btn" type="button" aria-label="おとのオンオフ">
+            <span id="sound-icon">🔊</span>
+          </button>
+          <button id="btn-voice-toggle" class="icon-circle-btn" type="button" aria-label="よみあげのオンオフ" title="こえでよむ">
+            <span id="voice-icon">🗣️</span>
+          </button>
+          <button id="btn-open-shop" class="pill-btn pill-btn--shop" type="button" title="ほしでシールをかおう">
+            <span>🛍️</span>
+            <span>おみせ</span>
+          </button>
+          <button id="btn-open-stickers" class="pill-btn pill-btn--sticker" type="button">
+            <span>📒</span>
+            <span>シールちょう</span>
+            <span id="sticker-badge" class="mini-badge">0</span>
+          </button>
+          <button id="btn-open-settings" class="icon-circle-btn icon-circle-btn--subtle" type="button" aria-label="おうちのひとせってい" title="おうちのひとへ">
+            <span>⚙️</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-main">
+        <div class="hero-banner">
+          <div class="hero-buddy-wrap">
+            <button id="hero-buddy-tap" class="hero-buddy" type="button" aria-label="おともだちをなでる">
+              <span id="hero-buddy-emoji">🐰</span>
+            </button>
+            <div id="hero-speech" class="speech-bubble">
+              きょうも いっしょに あそぼう！
+            </div>
+          </div>
+          <h1 class="app-title">
+            <span class="title-pop">たのしい</span>
+            <span class="title-main">さんすうランド</span>
+          </h1>
+        </div>
+
+        <!-- Operation Selection Cards -->
+        <div class="mode-grid" role="group" aria-label="あそぶさんすうをえらぶ">
+          <button class="mode-card mode-card--add" data-op="add" type="button">
+            <span class="mode-symbol">＋</span>
+            <span class="mode-label">たしざん</span>
+            <span class="mode-desc">あわせて いくつ？</span>
+            <span class="mode-tag">おすすめ！</span>
+          </button>
+
+          <button class="mode-card mode-card--sub" data-op="sub" type="button">
+            <span class="mode-symbol">−</span>
+            <span class="mode-label">ひきざん</span>
+            <span class="mode-desc">のこりは いくつ？</span>
+          </button>
+
+          <button class="mode-card mode-card--mul" data-op="mul" type="button">
+            <span class="mode-symbol">×</span>
+            <span class="mode-label">かけざん</span>
+            <span class="mode-desc">おなじかず いくつ？</span>
+          </button>
+
+          <button class="mode-card mode-card--div" data-op="div" type="button">
+            <span class="mode-symbol">÷</span>
+            <span class="mode-label">わりざん</span>
+            <span class="mode-desc">なかよく わけよう！</span>
+          </button>
+        </div>
+
+        <!-- Level Selector & Mix Button -->
+        <div class="home-bottom-bar">
+          <div class="level-selector" role="group" aria-label="むずかしさをえらぶ">
+            <span class="level-title">むずかしさ：</span>
+            <button class="level-chip level-chip--active" data-level="easy" type="button">
+              🌱 やさしい（5さい）
+            </button>
+            <button class="level-chip" data-level="normal" type="button">
+              🌷 ふつう
+            </button>
+            <button class="level-chip" data-level="challenge" type="button">
+              🌟 チャレンジ
+            </button>
+          </div>
+
+          <button id="btn-start-mix" class="mix-btn" type="button">
+            <span>🎲</span>
+            <span>いろいろ ミックス！</span>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== GAME SCREEN ==================== -->
+    <section id="screen-game" class="screen" aria-label="もんだいがめん">
+      <header class="game-top-bar">
+        <button id="btn-back-home" class="pill-btn pill-btn--back" type="button">
+          <span>🏠</span>
+          <span>もどる</span>
+        </button>
+
+        <div class="progress-wrap" aria-label="すすみぐあい">
+          <div id="progress-stars" class="progress-stars"></div>
+          <span id="progress-text" class="progress-text">1 / 5</span>
+        </div>
+
+        <div class="game-top-tools">
+          <button id="btn-read-problem" class="icon-circle-btn" type="button" aria-label="もんだいをよむ" title="もういちどきく">
+            <span>🗣️</span>
+          </button>
+          <button id="btn-toggle-visual" class="pill-btn pill-btn--hint" type="button">
+            <span>🍎</span>
+            <span id="visual-toggle-text">えを かくす</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="game-main">
+        <!-- Question & Visual Aid Area -->
+        <div class="question-stage">
+          <div class="buddy-corner">
+            <div id="game-buddy" class="game-buddy">🐰</div>
+            <div id="game-speech" class="speech-bubble speech-bubble--small">
+              えを タップして かぞえてね！
+            </div>
+          </div>
+
+          <div class="equation-card">
+            <div id="equation-display" class="equation-display" aria-live="polite">
+              <!-- Dynamically filled: e.g. 2 + 3 = ? -->
+            </div>
+          </div>
+
+          <!-- Interactive Visual Counters Board -->
+          <div id="visual-board" class="visual-board">
+            <!-- Dynamically filled with tappable counters / plates / animal sharing -->
+          </div>
+        </div>
+
+        <!-- Answer Input Area -->
+        <div class="answer-stage">
+          <!-- 4 Choices Mode -->
+          <div id="choices-grid" class="choices-grid">
+            <!-- 4 big colorful buttons -->
+          </div>
+
+          <!-- Number Pad Mode (toggleable in parent settings or quick switch) -->
+          <div id="numpad-wrap" class="numpad-wrap hidden">
+            <div class="numpad-display-row">
+              <div id="numpad-input" class="numpad-input" aria-live="polite">？</div>
+              <button id="btn-numpad-clear" class="numpad-action-btn numpad-action-btn--clear" type="button">けす</button>
+              <button id="btn-numpad-submit" class="numpad-action-btn numpad-action-btn--ok" type="button">これ！</button>
+            </div>
+            <div class="numpad-keys">
+              <button class="numpad-key" data-num="1" type="button">1</button>
+              <button class="numpad-key" data-num="2" type="button">2</button>
+              <button class="numpad-key" data-num="3" type="button">3</button>
+              <button class="numpad-key" data-num="4" type="button">4</button>
+              <button class="numpad-key" data-num="5" type="button">5</button>
+              <button class="numpad-key" data-num="6" type="button">6</button>
+              <button class="numpad-key" data-num="7" type="button">7</button>
+              <button class="numpad-key" data-num="8" type="button">8</button>
+              <button class="numpad-key" data-num="9" type="button">9</button>
+              <button class="numpad-key" data-num="0" type="button">0</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Gentle Correct Overlay -->
+      <div id="correct-toast" class="correct-toast hidden" aria-hidden="true">
+        <div class="correct-burst">
+          <div id="correct-emoji" class="correct-emoji">🎉</div>
+          <div id="correct-word" class="correct-word">せいかい！</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESULT / CELEBRATION SCREEN ==================== -->
+    <section id="screen-result" class="screen" aria-label="ごほうびがめん">
+      <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+      <main class="result-card">
+        <div class="result-crown">👑</div>
+        <h2 id="result-title" class="result-title">すごい！ ぜんぶ できたね！</h2>
+        <p id="result-subtitle" class="result-subtitle">がんばった ごほうびに シールを どうぞ！</p>
+
+        <div id="sticker-reward-box" class="sticker-reward-box">
+          <div class="sticker-shine">✨</div>
+          <div id="reward-sticker-icon" class="reward-sticker-icon">🦄</div>
+          <div id="reward-sticker-name" class="reward-sticker-name">ゆめかわ ユニコーン</div>
+          <div id="reward-sticker-badge" class="reward-new-tag">あたらしい シール！</div>
+        </div>
+
+        <div class="result-stars-row">
+          <span class="result-star">⭐</span>
+          <span id="result-stars-earned">+5 こ ゲット！</span>
+        </div>
+
+        <div id="result-complete-banner" class="result-complete-banner hidden">
+          🏆 48まい コンプリート！ ひみつのおともだち＆ゆめのおしろ が あそべるよ！
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-play-again" class="big-cta big-cta--primary" type="button">
+            <span>🔁</span>
+            <span>もういっかい あそぶ</span>
+          </button>
+          <button id="btn-result-stickers" class="big-cta big-cta--secondary" type="button">
+            <span>📒</span>
+            <span>シールちょうを みる</span>
+          </button>
+          <button id="btn-result-home" class="big-cta big-cta--ghost" type="button">
+            <span>🏠</span>
+            <span>さいしょに もどる</span>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== STICKER BOOK & STAR SHOP MODAL ==================== -->
+    <div id="modal-stickers" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="stickers-modal-title">
+      <div class="modal-backdrop" data-close-modal="modal-stickers"></div>
+      <div class="modal-panel modal-panel--wide">
+        <header class="modal-header">
+          <h2 id="stickers-modal-title">📒 わたしの シールちょう</h2>
+          <div class="sticker-header-pills">
+            <div class="star-wallet-pill">
+              <span>⭐</span>
+              <span id="shop-wallet-stars">0</span>
+              <span>こ</span>
+            </div>
+            <div class="sticker-count-pill">
+              <span id="sticker-collection-count">0 / 48</span>
+            </div>
+          </div>
+          <button class="modal-close-btn" data-close-modal="modal-stickers" type="button" aria-label="とじる">✕</button>
+        </header>
+
+        <div class="modal-tabs" role="tablist">
+          <button class="modal-tab modal-tab--active" data-sticker-tab="normal" type="button">🎁 シールちょう</button>
+          <button class="modal-tab" data-sticker-tab="bought" type="button">💎 かったシール</button>
+          <button class="modal-tab" data-sticker-tab="shop" type="button">🛍️ ほしのおみせ</button>
+          <button class="modal-tab" data-sticker-tab="play" type="button">🎨 シールあそび</button>
+        </div>
+
+        <!-- Tab 1: Normal 48 stickers (+ category filter & milestones) -->
+        <div id="tab-panel-normal" class="modal-tab-panel">
+          <div id="complete-status-bar" class="complete-status-bar">
+            <!-- Dynamically updated -->
+          </div>
+          <div id="normal-filter-pills" class="filter-pills">
+            <button class="filter-pill filter-pill--active" data-cat="all" type="button">ぜんぶ (48)</button>
+            <button class="filter-pill" data-cat="animal" type="button">🐾 どうぶつ</button>
+            <button class="filter-pill" data-cat="sweet" type="button">🍰 おやつ</button>
+            <button class="filter-pill" data-cat="dream" type="button">🌈 ゆめ</button>
+          </div>
+          <div id="sticker-grid" class="sticker-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Bought Stickers Treasure Showcase -->
+        <div id="tab-panel-bought" class="modal-tab-panel hidden">
+          <div class="shop-intro-bar">
+            <span id="bought-summary-text">おみせで かった とくべつな たからもの！</span>
+            <button id="btn-go-shop-from-bought" class="mini-cta-btn" type="button">🛍️ おみせへ いく</button>
+          </div>
+          <div id="bought-showcase-grid" class="sticker-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Star Shop -->
+        <div id="tab-panel-shop" class="modal-tab-panel hidden">
+          <div class="shop-intro-bar">
+            <span>⭐をあつめて とくべつな シールや おともだちを ゲットしよう！</span>
+            <span id="shop-owned-count" class="shop-owned-pill">0 / 29</span>
+          </div>
+          <div id="shop-scroll-area" class="shop-scroll-area">
+            <div id="shop-daily-banner" class="shop-daily-banner">
+              <!-- Daily sale card -->
+            </div>
+            <h3 class="shop-section-title">🎀 とくべつ シール（24しゅるい）</h3>
+            <div id="shop-grid" class="sticker-grid sticker-grid--embedded">
+              <!-- Dynamically populated -->
+            </div>
+            <h3 class="shop-section-title">🧸 おともだち・はいけい（5しゅるい）</h3>
+            <div id="shop-extras-grid" class="sticker-grid sticker-grid--embedded">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Sticker Play Canvas -->
+        <div id="tab-panel-play" class="modal-tab-panel hidden">
+          <div class="canvas-toolbar">
+            <div id="canvas-bg-pills" class="canvas-bg-pills">
+              <!-- Dynamically populated -->
+            </div>
+            <div class="canvas-actions">
+              <button id="btn-canvas-undo" class="canvas-tool-btn" type="button">↩️ もどす</button>
+              <button id="btn-canvas-clear" class="canvas-tool-btn canvas-tool-btn--danger" type="button">🗑️ けす</button>
+            </div>
+          </div>
+          <div id="sticker-play-stage" class="sticker-play-stage sticker-play-stage--meadow">
+            <div class="stage-hint-label">したの シールを えらんで、ここを タップして はってね！</div>
+          </div>
+          <div id="canvas-tray" class="canvas-tray">
+            <!-- Owned stickers to stamp onto stage -->
+          </div>
+        </div>
+
+        <!-- Shop Purchase Celebration Overlay -->
+        <div id="shop-buy-toast" class="shop-buy-toast hidden" aria-live="polite">
+          <div class="shop-buy-card">
+            <div class="shop-buy-emoji" id="shop-buy-emoji">💎</div>
+            <div class="shop-buy-title" id="shop-buy-title">かったよ！</div>
+            <div class="shop-buy-name" id="shop-buy-name">にじいろ ほうせき</div>
+            <div class="shop-buy-actions">
+              <button id="btn-toast-view-bought" class="big-cta big-cta--secondary" type="button">💎 かったシールを みる</button>
+              <button id="btn-toast-close" class="big-cta big-cta--primary" type="button">やったね！</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PARENT SETTINGS MODAL ==================== -->
+    <div id="modal-settings" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-backdrop" data-close-modal="modal-settings"></div>
+      <div class="modal-panel">
+        <header class="modal-header">
+          <h2 id="settings-modal-title">⚙️ おうちのひと せってい</h2>
+          <button class="modal-close-btn" data-close-modal="modal-settings" type="button" aria-label="とじる">✕</button>
+        </header>
+
+        <div class="settings-body">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">1セットの もんだい数</div>
+              <div class="setting-help">5さいのお子さまは「5もん」がちょうどいい長さです</div>
+            </div>
+            <div class="segmented">
+              <button class="seg-btn" data-setting="questionsPerRound" data-value="5" type="button">5もん</button>
+              <button class="seg-btn" data-setting="questionsPerRound" data-value="10" type="button">10もん</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">こたえの 入力ほうほう</div>
+              <div class="setting-help">最初は「えらぶ（4たく）」がおすすめです</div>
+            </div>
+            <div class="segmented">
+              <button class="seg-btn" data-setting="inputMode" data-value="choices" type="button">えらぶ（4たく）</button>
+              <button class="seg-btn" data-setting="inputMode" data-value="numpad" type="button">すうじボタン</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">まなびかた（EISげんり）</div>
+              <div class="setting-help">E(うごかす) → I(5・10のまとまり絵) → S(しき) の順で理解を深めます</div>
+            </div>
+            <div class="segmented">
+              <button class="seg-btn" data-setting="eisMode" data-value="eis" type="button">E+I+S（うごかす）</button>
+              <button class="seg-btn" data-setting="eisMode" data-value="iconic" type="button">I+S（え＋しき）</button>
+              <button class="seg-btn" data-setting="eisMode" data-value="symbolic" type="button">S（しきだけ）</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">ミックスで 出題する計算</div>
+              <div class="setting-help">「いろいろ ミックス！」ボタンで出る計算を選びます</div>
+            </div>
+            <div class="mix-ops-checks">
+              <label class="op-check"><input type="checkbox" data-mix-op="add" checked> たしざん(＋)</label>
+              <label class="op-check"><input type="checkbox" data-mix-op="sub" checked> ひきざん(−)</label>
+              <label class="op-check"><input type="checkbox" data-mix-op="mul"> かけざん(×)</label>
+              <label class="op-check"><input type="checkbox" data-mix-op="div"> わりざん(÷)</label>
+            </div>
+          </div>
+
+          <div class="setting-row setting-row--danger">
+            <div class="setting-info">
+              <div class="setting-label">きろくの リセット</div>
+              <div class="setting-help">あつめたシールと星をさいしょにもどします</div>
+            </div>
+            <button id="btn-reset-progress" class="danger-btn" type="button">リセットする</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/problems.js"></script>
+  <script defer src="js/stickers.js"></script>
+  <script defer src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,4529 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="さんすうランド">
+  <title>たのしい さんすうランド（5さい〜）</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FF8FA3'/%3E%3Ctext x='50' y='66' font-size='58' text-anchor='middle'%3E🐰%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FF8FA3'/%3E%3Ctext x='90' y='118' font-size='100' text-anchor='middle'%3E🐰%3C/text%3E%3C/svg%3E">
+  <style>
+:root {
+  --bg-cream: #FFFBF2;
+  --bg-sky: #EBF7FF;
+  --ink: #3B3042;
+  --ink-soft: #75687E;
+
+  --pink: #FF6B8B;
+  --pink-dark: #E04B6C;
+  --pink-soft: #FFE4EA;
+
+  --blue: #52A5FF;
+  --blue-dark: #2C82E0;
+  --blue-soft: #E0F0FF;
+
+  --yellow: #FFD15C;
+  --yellow-dark: #E5A922;
+  --yellow-soft: #FFF5D1;
+
+  --mint: #3ED1B7;
+  --mint-dark: #23A891;
+  --mint-soft: #DCFBF4;
+
+  --purple: #9E7BFF;
+  --purple-dark: #7A54E3;
+  --purple-soft: #EFE8FF;
+
+  --white: #FFFFFF;
+  --shadow-soft: 0 10px 26px rgba(68, 48, 86, 0.08);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --font-round: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-round);
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--bg-sky) 0%, var(--bg-cream) 55%, #FFF2F6 100%);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden;
+}
+
+/* Decorative Background */
+.bg-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cloud, .sparkle {
+  position: absolute;
+  opacity: 0.45;
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.cloud-1 { top: 4%; left: 6%; font-size: 3.4rem; }
+.cloud-2 { top: 8%; right: 10%; font-size: 2.8rem; animation-delay: -3s; }
+.sparkle-1 { bottom: 12%; left: 4%; font-size: 2rem; animation-delay: -1.5s; }
+.sparkle-2 { bottom: 8%; right: 6%; font-size: 2.2rem; animation-delay: -4s; }
+.sparkle-3 { top: 42%; left: 2%; font-size: 1.8rem; animation-delay: -2s; }
+
+/* Screens */
+.screen {
+  position: relative;
+  z-index: 1;
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 14px 22px 18px;
+}
+
+.screen--active {
+  display: flex;
+}
+
+/* ==================== TOP BARS ==================== */
+.top-bar, .game-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  min-height: 56px;
+}
+
+.status-pills, .top-actions, .game-top-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-btn, .stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--white);
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 4px 0 #E5DCEB, var(--shadow-soft);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.pill-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #E5DCEB;
+}
+
+.pill-btn--buddy {
+  background: #FFF0F5;
+  border: 2px solid #FFC2D1;
+}
+
+.pill-btn--sticker {
+  background: var(--yellow-soft);
+  border: 2px solid var(--yellow);
+}
+
+.pill-btn--shop {
+  background: #FFF0F6;
+  border: 2px solid #FFA3BE;
+}
+
+.pill-btn--back {
+  background: #F4EFF8;
+}
+
+.pill-btn--hint {
+  background: var(--mint-soft);
+  border: 2px solid var(--mint);
+}
+
+.stat-pill {
+  background: #FFF9E6;
+  border: 2px solid var(--yellow);
+  cursor: default;
+}
+
+.stat-pill--streak {
+  background: #FFF0F6;
+  border-color: #FFB8D0;
+}
+
+.mini-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--white);
+  font-size: 0.85rem;
+}
+
+.icon-circle-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  box-shadow: 0 4px 0 #E5DCEB, var(--shadow-soft);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.icon-circle-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #E5DCEB;
+}
+
+.icon-circle-btn--muted {
+  opacity: 0.5;
+  background: #EFEBF2;
+}
+
+.icon-circle-btn--subtle {
+  opacity: 0.82;
+}
+
+/* ==================== HOME SCREEN ==================== */
+.home-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 12px;
+  max-width: 1020px;
+  width: 100%;
+  margin: 0 auto;
+  min-height: 0;
+}
+
+.hero-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.hero-buddy-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-buddy {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 4px solid #FFD6E0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  box-shadow: 0 6px 0 #F5C2CF;
+  transition: transform 0.15s ease;
+}
+
+.hero-buddy:active {
+  transform: scale(0.92) rotate(-6deg);
+}
+
+.speech-bubble {
+  position: relative;
+  background: var(--white);
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  box-shadow: var(--shadow-soft);
+  border: 2px solid #F0E6F5;
+}
+
+.speech-bubble::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 8px 10px 8px 0;
+  border-style: solid;
+  border-color: transparent var(--white) transparent transparent;
+}
+
+.app-title {
+  margin: 2px 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.title-pop {
+  font-size: 1.5rem;
+  color: var(--pink);
+  font-weight: 900;
+}
+
+.title-main {
+  font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Operation Cards Grid */
+.mode-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.mode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px 12px;
+  border-radius: var(--radius-xl);
+  background: var(--white);
+  min-height: 170px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.mode-card:active {
+  transform: translateY(6px);
+}
+
+.mode-card--add {
+  background: linear-gradient(180deg, #FFF5F7 0%, #FFE2E8 100%);
+  border: 3px solid #FF9FB4;
+  box-shadow: 0 8px 0 #F27C96, var(--shadow-soft);
+}
+.mode-card--add:active { box-shadow: 0 2px 0 #F27C96; }
+
+.mode-card--sub {
+  background: linear-gradient(180deg, #F2F9FF 0%, #DCEEFF 100%);
+  border: 3px solid #8AC2FF;
+  box-shadow: 0 8px 0 #5C9FE8, var(--shadow-soft);
+}
+.mode-card--sub:active { box-shadow: 0 2px 0 #5C9FE8; }
+
+.mode-card--mul {
+  background: linear-gradient(180deg, #FFFDF0 0%, #FFF1BA 100%);
+  border: 3px solid #FFD15C;
+  box-shadow: 0 8px 0 #E0AB28, var(--shadow-soft);
+}
+.mode-card--mul:active { box-shadow: 0 2px 0 #E0AB28; }
+
+.mode-card--div {
+  background: linear-gradient(180deg, #F0FFF9 0%, #D4F8EC 100%);
+  border: 3px solid #6CE0C3;
+  box-shadow: 0 8px 0 #3AB597, var(--shadow-soft);
+}
+.mode-card--div:active { box-shadow: 0 2px 0 #3AB597; }
+
+.mode-symbol {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 900;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.mode-card--add .mode-symbol { color: var(--pink-dark); }
+.mode-card--sub .mode-symbol { color: var(--blue-dark); }
+.mode-card--mul .mode-symbol { color: var(--yellow-dark); }
+.mode-card--div .mode-symbol { color: var(--mint-dark); }
+
+.mode-label {
+  font-size: 1.45rem;
+  font-weight: 900;
+  margin-top: 4px;
+}
+
+.mode-desc {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.mode-tag {
+  position: absolute;
+  top: -11px;
+  right: 14px;
+  background: var(--pink);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 900;
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--pink-dark);
+}
+
+/* Home Bottom Bar */
+.home-bottom-bar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.level-selector {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.86);
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+}
+
+.level-title {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin-right: 2px;
+}
+
+.level-chip {
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: #F4EFF8;
+  color: var(--ink-soft);
+  transition: all 0.15s ease;
+}
+
+.level-chip--active {
+  background: var(--purple);
+  color: var(--white);
+  box-shadow: 0 3px 0 var(--purple-dark);
+}
+
+.mix-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #B599FF 0%, var(--purple) 100%);
+  color: var(--white);
+  font-weight: 900;
+  font-size: 1.15rem;
+  box-shadow: 0 6px 0 var(--purple-dark), var(--shadow-soft);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.mix-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--purple-dark);
+}
+
+/* ==================== GAME SCREEN ==================== */
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--white);
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+}
+
+.progress-stars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.prog-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #EFE9F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.prog-dot--done {
+  background: var(--yellow);
+  transform: scale(1.08);
+}
+
+.prog-dot--current {
+  background: var(--pink-soft);
+  border: 3px solid var(--pink);
+}
+
+.progress-text {
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.game-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  max-width: 980px;
+  width: 100%;
+  margin: 8px auto 0;
+  min-height: 0;
+}
+
+.question-stage {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 0;
+}
+
+.buddy-corner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-buddy {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid #FFD6E0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 3px 0 #F2C8D4;
+}
+
+.game-buddy--happy {
+  animation: buddyJump 0.5s ease;
+}
+
+.speech-bubble--small {
+  padding: 7px 14px;
+  font-size: 0.95rem;
+}
+
+/* Equation Card */
+.equation-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 10px 26px;
+  border: 4px solid #EFE4F7;
+  box-shadow: 0 7px 0 #E6D9F0, var(--shadow-soft);
+  flex-shrink: 0;
+}
+
+.equation-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.eq-num {
+  color: var(--ink);
+}
+
+.eq-num--a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  padding: 2px 12px;
+  border-radius: 16px;
+  background: #FFF0F4;
+  border: 2px solid #FFB3C6;
+  color: #D63B60;
+}
+
+.eq-num--b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  padding: 2px 12px;
+  border-radius: 16px;
+  background: #EBF5FF;
+  border: 2px solid #96CAFF;
+  color: #2475CC;
+}
+
+.eq-op {
+  color: var(--pink);
+}
+
+.eq-op--sub { color: var(--blue-dark); }
+.eq-op--mul { color: var(--yellow-dark); }
+.eq-op--div { color: var(--mint-dark); }
+
+.eq-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  height: 60px;
+  padding: 0 14px;
+  border-radius: 18px;
+  background: #FFF6FA;
+  border: 3px dashed var(--pink);
+  color: var(--pink);
+}
+
+.eq-blank--filled {
+  border-style: solid;
+  background: var(--mint-soft);
+  border-color: var(--mint);
+  color: var(--mint-dark);
+}
+
+/* Interactive Visual Counters Board (EIS) */
+.visual-board {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 150px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-xl);
+  border: 3px solid #F0E7F8;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: var(--shadow-soft);
+}
+
+.visual-board--empty {
+  display: none;
+}
+
+.eis-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.eis-split-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.visual-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 22px;
+  background: #FFFDF9;
+  border: 3px solid #F3EBF9;
+}
+
+.visual-group--a {
+  background: #FFF7F9;
+  border-color: #FFC4D2;
+}
+
+.visual-group--b {
+  background: #F4FAFF;
+  border-color: #AED7FF;
+}
+
+.visual-group--single {
+  max-width: 98%;
+}
+
+.visual-op-badge {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--pink);
+  flex-shrink: 0;
+}
+
+/* 5-Frame / 10-Frame Iconic Grid */
+.five-frame-grid {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 24px;
+  background: #FFFCF3;
+  border: 3px solid #FFE299;
+  justify-content: center;
+  align-items: center;
+}
+
+.frame-slot {
+  border-radius: 20px;
+  border: 2px dashed #EADBB8;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame-slot--xl { width: 88px; height: 88px; border-radius: 24px; }
+.frame-slot--lg { width: 72px; height: 72px; border-radius: 20px; }
+.frame-slot--md { width: 58px; height: 58px; border-radius: 16px; }
+.frame-slot--compact { width: 46px; height: 46px; border-radius: 13px; }
+
+.eis-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.eis-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFE28A 0%, #FFD15C 100%);
+  border: 2px solid #F2B629;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 900;
+  box-shadow: 0 5px 0 #DDA017;
+  touch-action: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.eis-action-btn.is-pressed,
+.eis-action-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #DDA017;
+}
+
+.eis-action-btn--done {
+  background: var(--mint-soft);
+  border-color: var(--mint);
+  box-shadow: 0 4px 0 var(--mint-dark);
+  color: var(--mint-dark);
+}
+
+.eis-hungry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #FFF3F6;
+  border: 2px solid #FFB8C9;
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.counter-item {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: var(--white);
+  border: 3px solid #EBDFF5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.45rem;
+  box-shadow: 0 4px 0 #DFD2EC;
+  touch-action: none;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+
+.counter-item--xl {
+  width: 86px;
+  height: 86px;
+  font-size: 3.2rem;
+  border-radius: 24px;
+}
+
+.counter-item--lg {
+  width: 70px;
+  height: 70px;
+  font-size: 2.55rem;
+  border-radius: 20px;
+}
+
+.counter-item--md {
+  width: 56px;
+  height: 56px;
+  font-size: 2rem;
+  border-radius: 16px;
+}
+
+.counter-item--compact {
+  width: 44px;
+  height: 44px;
+  font-size: 1.55rem;
+  border-radius: 12px;
+}
+
+.counter-item.is-pressed,
+.counter-item:active {
+  transform: scale(0.91);
+}
+
+.counter-item--counted {
+  background: #FFF7D6;
+  border-color: var(--yellow);
+  box-shadow: 0 4px 0 var(--yellow-dark);
+  animation: popBounce 0.25s ease;
+}
+
+.counter-item--eaten {
+  opacity: 0.34;
+  background: #F4F0F7;
+  border-style: dashed;
+  box-shadow: none;
+  cursor: default;
+}
+
+.counter-item--eaten::after {
+  content: "😋";
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  font-size: 1.05rem;
+  opacity: 0.95;
+}
+
+.count-badge {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--white);
+  font-size: 0.98rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 0 var(--pink-dark);
+}
+
+/* Multiplication Plates & Division Animal Sharing */
+.groups-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.plate-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 22px;
+  background: #FFF9EB;
+  border: 3px solid #FFE08A;
+  touch-action: none;
+}
+
+.plate-card--share {
+  background: #F1FFF9;
+  border-color: #8DE8CE;
+}
+
+.plate-card--highlight {
+  box-shadow: 0 0 0 3px var(--mint);
+}
+
+.plate-header {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.plate-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 290px;
+}
+
+.plate-empty-hint {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #C2B5CE;
+  padding: 10px 14px;
+}
+
+.visual-sub-note {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--mint-dark);
+  background: var(--mint-soft);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+/* ==================== ANSWER STAGE ==================== */
+.answer-stage {
+  width: 100%;
+  flex-shrink: 0;
+  padding-bottom: 4px;
+}
+
+.choices-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.choice-btn {
+  height: 92px;
+  border-radius: var(--radius-xl);
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: var(--ink);
+  background: var(--white);
+  touch-action: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.2s ease;
+}
+
+.choice-btn.is-pressed,
+.choice-btn:active {
+  transform: translateY(4px);
+}
+
+.choice-btn--0 {
+  background: linear-gradient(180deg, #FFF5F7 0%, #FFE0E7 100%);
+  border: 3px solid #FF9FB4;
+  box-shadow: 0 7px 0 #ED7590;
+}
+.choice-btn--1 {
+  background: linear-gradient(180deg, #F0F8FF 0%, #D9EEFF 100%);
+  border: 3px solid #86C1FF;
+  box-shadow: 0 7px 0 #559BE6;
+}
+.choice-btn--2 {
+  background: linear-gradient(180deg, #FFFDF0 0%, #FFF0B3 100%);
+  border: 3px solid #FFD15C;
+  box-shadow: 0 7px 0 #E0AB28;
+}
+.choice-btn--3 {
+  background: linear-gradient(180deg, #F0FFF9 0%, #D1F7EA 100%);
+  border: 3px solid #6CE0C3;
+  box-shadow: 0 7px 0 #3AB597;
+}
+
+.choice-btn--wrong {
+  opacity: 0.35;
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #CCC2D4;
+  animation: gentleWobble 0.38s ease;
+}
+
+.choice-btn--correct {
+  background: linear-gradient(180deg, #6CE8B6 0%, #3ED19A 100%);
+  border-color: #25AD7C;
+  color: var(--white);
+  box-shadow: 0 7px 0 #1E8F66;
+  animation: popBounce 0.35s ease;
+}
+
+/* Number Pad Mode */
+.numpad-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.numpad-display-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.numpad-input {
+  min-width: 120px;
+  height: 54px;
+  border-radius: 18px;
+  background: var(--white);
+  border: 3px solid var(--purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 900;
+  padding: 0 16px;
+}
+
+.numpad-action-btn {
+  height: 54px;
+  padding: 0 20px;
+  border-radius: 18px;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.numpad-action-btn--clear {
+  background: #F2ECF7;
+  box-shadow: 0 4px 0 #D8CCE2;
+}
+
+.numpad-action-btn--ok {
+  background: var(--pink);
+  color: var(--white);
+  box-shadow: 0 4px 0 var(--pink-dark);
+}
+
+.numpad-keys {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 780px;
+}
+
+.numpad-key {
+  height: 60px;
+  border-radius: 16px;
+  background: var(--white);
+  border: 2px solid #E8DDF2;
+  font-size: 1.65rem;
+  font-weight: 900;
+  box-shadow: 0 5px 0 #DDD0E9;
+  touch-action: none;
+}
+
+.numpad-key.is-pressed,
+.numpad-key:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #DDD0E9;
+}
+
+/* Correct Toast Overlay */
+.correct-toast {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.correct-burst {
+  background: rgba(255, 255, 255, 0.96);
+  border: 5px solid var(--yellow);
+  border-radius: 36px;
+  padding: 22px 44px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(68, 48, 86, 0.2);
+  animation: burstIn 0.35s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.correct-emoji {
+  font-size: 4rem;
+}
+
+.correct-word {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--pink);
+}
+
+/* ==================== RESULT SCREEN ==================== */
+#screen-result {
+  align-items: center;
+  justify-content: center;
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.result-card {
+  position: relative;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 34px;
+  border: 5px solid var(--yellow);
+  padding: 26px 34px;
+  max-width: 580px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 16px 42px rgba(68, 48, 86, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.result-crown {
+  font-size: 3rem;
+  animation: buddyJump 1s ease infinite alternate;
+}
+
+.result-title {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--pink);
+}
+
+.result-subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.sticker-reward-box {
+  position: relative;
+  width: 240px;
+  padding: 18px 16px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #FFFDF2 0%, #FFF1C2 100%);
+  border: 3px solid var(--yellow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: popBounce 0.6s ease;
+}
+
+.sticker-shine {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  font-size: 1.4rem;
+}
+
+.reward-sticker-icon {
+  font-size: 4.5rem;
+  line-height: 1.1;
+}
+
+.reward-sticker-name {
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.reward-new-tag {
+  background: var(--pink);
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.result-stars-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  background: #FFF9E6;
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.big-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  transition: transform 0.1s ease;
+}
+
+.big-cta:active {
+  transform: translateY(3px);
+}
+
+.big-cta--primary {
+  background: var(--pink);
+  color: var(--white);
+  box-shadow: 0 5px 0 var(--pink-dark);
+}
+
+.big-cta--secondary {
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--yellow-dark);
+}
+
+.big-cta--ghost {
+  background: #F2ECF7;
+  color: var(--ink);
+  box-shadow: 0 5px 0 #D8CCE2;
+}
+
+/* ==================== MODALS ==================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(45, 32, 58, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.modal-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 600px;
+  max-height: 88dvh;
+  background: var(--white);
+  border-radius: 30px;
+  border: 4px solid #EFE4F7;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+}
+
+.modal-panel--wide {
+  max-width: 820px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px;
+  background: #FFF8FC;
+  border-bottom: 2px solid #F3EBF8;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.sticker-header-pills {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.star-wallet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #FFF7D1;
+  border: 2px solid #FFD15C;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+}
+
+.sticker-count-pill {
+  background: var(--yellow-soft);
+  border: 2px solid var(--yellow);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+}
+
+.result-complete-banner {
+  background: linear-gradient(90deg, #FFE4EC 0%, #FFF3C4 50%, #DCFBF4 100%);
+  border: 3px solid var(--yellow);
+  border-radius: 20px;
+  padding: 10px 18px;
+  font-weight: 900;
+  font-size: 1rem;
+  color: var(--ink);
+  animation: popBounce 0.6s ease;
+}
+
+.modal-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #FAF6FD;
+  border-bottom: 2px solid #F0E7F6;
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.modal-tab {
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 0.95rem;
+  background: #EDE5F5;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.modal-tab--active {
+  background: var(--pink);
+  color: var(--white);
+  box-shadow: 0 3px 0 var(--pink-dark);
+}
+
+.modal-tab-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.complete-status-bar,
+.shop-intro-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.shop-owned-pill {
+  background: var(--pink-soft);
+  color: var(--pink-dark);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+}
+
+.modal-close-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #F3ECF8;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+/* Sticker Book Grid */
+.sticker-grid {
+  padding: 16px 18px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
+  gap: 12px;
+}
+
+.sticker-cell {
+  border-radius: 20px;
+  padding: 12px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: #FFFDF5;
+  border: 2px solid #FFE28A;
+  transition: transform 0.12s ease;
+}
+
+.sticker-cell--silver {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EFF7FF 100%);
+  border: 3px solid #8AC2FF;
+  box-shadow: 0 4px 12px rgba(82, 165, 255, 0.18);
+}
+
+.sticker-cell--rainbow {
+  background: linear-gradient(145deg, #FFF0F6 0%, #FFF9D6 50%, #E3FBF4 100%);
+  border: 3px solid #FF8FB3;
+  box-shadow: 0 4px 14px rgba(255, 107, 139, 0.25);
+}
+
+.sticker-cell--unlocked:active {
+  transform: scale(0.95);
+}
+
+.sticker-cell--locked {
+  background: #F6F4F8;
+  border-color: #E7E1EE;
+  opacity: 0.72;
+}
+
+.sticker-cell-emoji {
+  font-size: 2.8rem;
+  line-height: 1.1;
+}
+
+.sticker-cell--locked .sticker-cell-emoji {
+  filter: grayscale(1) brightness(0.8);
+  opacity: 0.35;
+}
+
+.sticker-cell--shop-locked .sticker-cell-emoji {
+  filter: none;
+  opacity: 0.75;
+}
+
+.sticker-cell-name {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.sticker-cell-count {
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: var(--pink);
+  background: var(--pink-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.shop-buy-btn {
+  margin-top: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--yellow-dark);
+}
+
+.shop-buy-btn--short {
+  background: #EFEAF4;
+  color: var(--ink-soft);
+  box-shadow: none;
+}
+
+.shop-owned-badge {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--mint-dark);
+  background: var(--mint-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 18px 2px;
+  flex-shrink: 0;
+}
+
+.filter-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #F4EFF8;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.filter-pill--active {
+  background: var(--purple);
+  color: var(--white);
+}
+
+.mini-cta-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 900;
+  box-shadow: 0 3px 0 var(--pink-dark);
+}
+
+.shop-scroll-area {
+  overflow-y: auto;
+  padding: 10px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shop-section-title {
+  margin: 6px 0 0;
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.sticker-grid--embedded {
+  padding: 0;
+  overflow: visible;
+}
+
+.shop-daily-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #FFF5CC 0%, #FFE4EC 100%);
+  border: 3px solid #FFD15C;
+}
+
+.shop-daily-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shop-daily-emoji {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.shop-daily-tag {
+  display: inline-block;
+  background: var(--pink);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 3px;
+}
+
+.shop-daily-name {
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.shop-tier-tag {
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #F4EFF8;
+  color: var(--ink-soft);
+}
+
+.shop-tier-tag--rare { background: #E3F1FF; color: #2673CC; }
+.shop-tier-tag--super { background: #EFE5FF; color: #6F42E5; }
+.shop-tier-tag--legend { background: #FFF0C4; color: #B57300; }
+
+.shop-buy-toast {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(45, 32, 58, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.shop-buy-card {
+  background: var(--white);
+  border: 5px solid var(--yellow);
+  border-radius: 30px;
+  padding: 24px 28px;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: burstIn 0.3s ease;
+}
+
+.shop-buy-emoji {
+  font-size: 4.4rem;
+  line-height: 1.1;
+}
+
+.shop-buy-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--pink);
+}
+
+.shop-buy-name {
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.shop-buy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Sticker Play Canvas */
+.canvas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  flex-shrink: 0;
+}
+
+.canvas-bg-pills,
+.canvas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.canvas-bg-pill,
+.canvas-tool-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 900;
+  background: #F2ECF7;
+  color: var(--ink);
+}
+
+.canvas-bg-pill--active {
+  background: var(--purple);
+  color: var(--white);
+}
+
+.canvas-bg-pill--locked {
+  opacity: 0.55;
+}
+
+.canvas-tool-btn--danger {
+  background: #FFE5EA;
+  color: #C92A4C;
+}
+
+.sticker-play-stage {
+  position: relative;
+  margin: 0 16px;
+  flex: 1;
+  min-height: 220px;
+  border-radius: 24px;
+  border: 3px solid #EBDFF5;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.sticker-play-stage--meadow {
+  background: linear-gradient(180deg, #D9F2FF 0%, #ECFFF0 55%, #C6F3B8 100%);
+}
+.sticker-play-stage--sea {
+  background: linear-gradient(180deg, #B5EEFF 0%, #6DD5FA 55%, #3FA7D6 100%);
+}
+.sticker-play-stage--space {
+  background: radial-gradient(circle at 30% 25%, #4A3F7A 0%, #241C47 60%, #14102B 100%);
+}
+.sticker-play-stage--park {
+  background: linear-gradient(180deg, #DCF5FF 0%, #FFF7D6 55%, #FFD7E2 100%);
+}
+.sticker-play-stage--sweets {
+  background: linear-gradient(180deg, #FFE8F1 0%, #FFF4D2 50%, #F8D5FF 100%);
+}
+.sticker-play-stage--castle {
+  background: linear-gradient(180deg, #FFE4F3 0%, #FFF2CC 50%, #E7D6FF 100%);
+}
+
+.stage-hint-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.98rem;
+  color: rgba(59, 48, 66, 0.55);
+  pointer-events: none;
+  padding: 16px;
+  text-align: center;
+}
+
+.sticker-play-stage--space .stage-hint-label {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.placed-sticker {
+  position: absolute;
+  font-size: 3.1rem;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.16));
+}
+
+.canvas-tray {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 14px;
+  overflow-x: auto;
+  flex-shrink: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tray-sticker-btn {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #FFFDF7;
+  border: 2px solid #EADDF3;
+  font-size: 2.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.tray-sticker-btn--selected {
+  background: #FFF4CC;
+  border: 3px solid var(--pink);
+  transform: scale(1.08);
+}
+
+/* Parent Settings */
+.settings-body {
+  padding: 18px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #F0E8F5;
+}
+
+.setting-row--danger {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.setting-label {
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.setting-help {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.segmented {
+  display: inline-flex;
+  background: #F3EDF7;
+  padding: 4px;
+  border-radius: 14px;
+  gap: 4px;
+}
+
+.seg-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.seg-btn--active {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.mix-ops-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.op-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #F7F2FB;
+  padding: 7px 12px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.op-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--purple);
+}
+
+.danger-btn {
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: #FFE5EA;
+  color: #C92A4C;
+  font-weight: 900;
+  font-size: 0.9rem;
+}
+
+/* ==================== RESPONSIVE (iPad Portrait & Narrower) ==================== */
+@media (max-width: 820px) {
+  .mode-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .mode-card {
+    min-height: 138px;
+    padding: 14px 10px;
+  }
+
+  .choices-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .choice-btn {
+    height: 82px;
+  }
+
+  .numpad-keys {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (max-height: 700px) {
+  .mode-card {
+    min-height: 130px;
+    padding: 12px 10px;
+  }
+  .hero-buddy {
+    width: 60px;
+    height: 60px;
+    font-size: 2.3rem;
+  }
+  .choice-btn {
+    height: 78px;
+  }
+  .counter-item--xl {
+    width: 72px;
+    height: 72px;
+    font-size: 2.6rem;
+  }
+  .frame-slot--xl {
+    width: 74px;
+    height: 74px;
+  }
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes popBounce {
+  0% { transform: scale(0.85); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes buddyJump {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px) rotate(-4deg); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes gentleWobble {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+
+@keyframes burstIn {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Decorative floating background shapes -->
+    <div class="bg-decor" aria-hidden="true">
+      <span class="cloud cloud-1">☁️</span>
+      <span class="cloud cloud-2">☁️</span>
+      <span class="sparkle sparkle-1">✨</span>
+      <span class="sparkle sparkle-2">🌸</span>
+      <span class="sparkle sparkle-3">⭐</span>
+    </div>
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="screen-home" class="screen screen--active" aria-label="ホームがめん">
+      <header class="top-bar">
+        <div class="status-pills">
+          <button id="btn-buddy-switch" class="pill-btn pill-btn--buddy" type="button" aria-label="おともだちをかえる">
+            <span id="home-buddy-emoji" class="buddy-emoji">🐰</span>
+            <span id="home-buddy-name">うさちゃん</span>
+          </button>
+          <div class="stat-pill" title="もっているほし">
+            <span class="stat-icon">⭐</span>
+            <span id="stat-stars">0</span>
+            <span class="stat-unit">こ</span>
+          </div>
+          <div id="stat-streak-pill" class="stat-pill stat-pill--streak" title="きょうのスタンプ">
+            <span class="stat-icon">🌸</span>
+            <span id="stat-streak">0にち</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="btn-sound-toggle" class="icon-circle-btn" type="button" aria-label="おとのオンオフ">
+            <span id="sound-icon">🔊</span>
+          </button>
+          <button id="btn-voice-toggle" class="icon-circle-btn" type="button" aria-label="よみあげのオンオフ" title="こえでよむ">
+            <span id="voice-icon">🗣️</span>
+          </button>
+          <button id="btn-open-shop" class="pill-btn pill-btn--shop" type="button" title="ほしでシールをかおう">
+            <span>🛍️</span>
+            <span>おみせ</span>
+          </button>
+          <button id="btn-open-stickers" class="pill-btn pill-btn--sticker" type="button">
+            <span>📒</span>
+            <span>シールちょう</span>
+            <span id="sticker-badge" class="mini-badge">0</span>
+          </button>
+          <button id="btn-open-settings" class="icon-circle-btn icon-circle-btn--subtle" type="button" aria-label="おうちのひとせってい" title="おうちのひとへ">
+            <span>⚙️</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-main">
+        <div class="hero-banner">
+          <div class="hero-buddy-wrap">
+            <button id="hero-buddy-tap" class="hero-buddy" type="button" aria-label="おともだちをなでる">
+              <span id="hero-buddy-emoji">🐰</span>
+            </button>
+            <div id="hero-speech" class="speech-bubble">
+              きょうも いっしょに あそぼう！
+            </div>
+          </div>
+          <h1 class="app-title">
+            <span class="title-pop">たのしい</span>
+            <span class="title-main">さんすうランド</span>
+          </h1>
+        </div>
+
+        <!-- Operation Selection Cards -->
+        <div class="mode-grid" role="group" aria-label="あそぶさんすうをえらぶ">
+          <button class="mode-card mode-card--add" data-op="add" type="button">
+            <span class="mode-symbol">＋</span>
+            <span class="mode-label">たしざん</span>
+            <span class="mode-desc">あわせて いくつ？</span>
+            <span class="mode-tag">おすすめ！</span>
+          </button>
+
+          <button class="mode-card mode-card--sub" data-op="sub" type="button">
+            <span class="mode-symbol">−</span>
+            <span class="mode-label">ひきざん</span>
+            <span class="mode-desc">のこりは いくつ？</span>
+          </button>
+
+          <button class="mode-card mode-card--mul" data-op="mul" type="button">
+            <span class="mode-symbol">×</span>
+            <span class="mode-label">かけざん</span>
+            <span class="mode-desc">おなじかず いくつ？</span>
+          </button>
+
+          <button class="mode-card mode-card--div" data-op="div" type="button">
+            <span class="mode-symbol">÷</span>
+            <span class="mode-label">わりざん</span>
+            <span class="mode-desc">なかよく わけよう！</span>
+          </button>
+        </div>
+
+        <!-- Level Selector & Mix Button -->
+        <div class="home-bottom-bar">
+          <div class="level-selector" role="group" aria-label="むずかしさをえらぶ">
+            <span class="level-title">むずかしさ：</span>
+            <button class="level-chip level-chip--active" data-level="easy" type="button">
+              🌱 やさしい（5さい）
+            </button>
+            <button class="level-chip" data-level="normal" type="button">
+              🌷 ふつう
+            </button>
+            <button class="level-chip" data-level="challenge" type="button">
+              🌟 チャレンジ
+            </button>
+          </div>
+
+          <button id="btn-start-mix" class="mix-btn" type="button">
+            <span>🎲</span>
+            <span>いろいろ ミックス！</span>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== GAME SCREEN ==================== -->
+    <section id="screen-game" class="screen" aria-label="もんだいがめん">
+      <header class="game-top-bar">
+        <button id="btn-back-home" class="pill-btn pill-btn--back" type="button">
+          <span>🏠</span>
+          <span>もどる</span>
+        </button>
+
+        <div class="progress-wrap" aria-label="すすみぐあい">
+          <div id="progress-stars" class="progress-stars"></div>
+          <span id="progress-text" class="progress-text">1 / 5</span>
+        </div>
+
+        <div class="game-top-tools">
+          <button id="btn-read-problem" class="icon-circle-btn" type="button" aria-label="もんだいをよむ" title="もういちどきく">
+            <span>🗣️</span>
+          </button>
+          <button id="btn-toggle-visual" class="pill-btn pill-btn--hint" type="button">
+            <span>🍎</span>
+            <span id="visual-toggle-text">えを かくす</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="game-main">
+        <!-- Question & Visual Aid Area -->
+        <div class="question-stage">
+          <div class="buddy-corner">
+            <div id="game-buddy" class="game-buddy">🐰</div>
+            <div id="game-speech" class="speech-bubble speech-bubble--small">
+              えを タップして かぞえてね！
+            </div>
+          </div>
+
+          <div class="equation-card">
+            <div id="equation-display" class="equation-display" aria-live="polite">
+              <!-- Dynamically filled: e.g. 2 + 3 = ? -->
+            </div>
+          </div>
+
+          <!-- Interactive Visual Counters Board -->
+          <div id="visual-board" class="visual-board">
+            <!-- Dynamically filled with tappable counters / plates / animal sharing -->
+          </div>
+        </div>
+
+        <!-- Answer Input Area -->
+        <div class="answer-stage">
+          <!-- 4 Choices Mode -->
+          <div id="choices-grid" class="choices-grid">
+            <!-- 4 big colorful buttons -->
+          </div>
+
+          <!-- Number Pad Mode (toggleable in parent settings or quick switch) -->
+          <div id="numpad-wrap" class="numpad-wrap hidden">
+            <div class="numpad-display-row">
+              <div id="numpad-input" class="numpad-input" aria-live="polite">？</div>
+              <button id="btn-numpad-clear" class="numpad-action-btn numpad-action-btn--clear" type="button">けす</button>
+              <button id="btn-numpad-submit" class="numpad-action-btn numpad-action-btn--ok" type="button">これ！</button>
+            </div>
+            <div class="numpad-keys">
+              <button class="numpad-key" data-num="1" type="button">1</button>
+              <button class="numpad-key" data-num="2" type="button">2</button>
+              <button class="numpad-key" data-num="3" type="button">3</button>
+              <button class="numpad-key" data-num="4" type="button">4</button>
+              <button class="numpad-key" data-num="5" type="button">5</button>
+              <button class="numpad-key" data-num="6" type="button">6</button>
+              <button class="numpad-key" data-num="7" type="button">7</button>
+              <button class="numpad-key" data-num="8" type="button">8</button>
+              <button class="numpad-key" data-num="9" type="button">9</button>
+              <button class="numpad-key" data-num="0" type="button">0</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Gentle Correct Overlay -->
+      <div id="correct-toast" class="correct-toast hidden" aria-hidden="true">
+        <div class="correct-burst">
+          <div id="correct-emoji" class="correct-emoji">🎉</div>
+          <div id="correct-word" class="correct-word">せいかい！</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESULT / CELEBRATION SCREEN ==================== -->
+    <section id="screen-result" class="screen" aria-label="ごほうびがめん">
+      <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+      <main class="result-card">
+        <div class="result-crown">👑</div>
+        <h2 id="result-title" class="result-title">すごい！ ぜんぶ できたね！</h2>
+        <p id="result-subtitle" class="result-subtitle">がんばった ごほうびに シールを どうぞ！</p>
+
+        <div id="sticker-reward-box" class="sticker-reward-box">
+          <div class="sticker-shine">✨</div>
+          <div id="reward-sticker-icon" class="reward-sticker-icon">🦄</div>
+          <div id="reward-sticker-name" class="reward-sticker-name">ゆめかわ ユニコーン</div>
+          <div id="reward-sticker-badge" class="reward-new-tag">あたらしい シール！</div>
+        </div>
+
+        <div class="result-stars-row">
+          <span class="result-star">⭐</span>
+          <span id="result-stars-earned">+5 こ ゲット！</span>
+        </div>
+
+        <div id="result-complete-banner" class="result-complete-banner hidden">
+          🏆 48まい コンプリート！ ひみつのおともだち＆ゆめのおしろ が あそべるよ！
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-play-again" class="big-cta big-cta--primary" type="button">
+            <span>🔁</span>
+            <span>もういっかい あそぶ</span>
+          </button>
+          <button id="btn-result-stickers" class="big-cta big-cta--secondary" type="button">
+            <span>📒</span>
+            <span>シールちょうを みる</span>
+          </button>
+          <button id="btn-result-home" class="big-cta big-cta--ghost" type="button">
+            <span>🏠</span>
+            <span>さいしょに もどる</span>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== STICKER BOOK & STAR SHOP MODAL ==================== -->
+    <div id="modal-stickers" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="stickers-modal-title">
+      <div class="modal-backdrop" data-close-modal="modal-stickers"></div>
+      <div class="modal-panel modal-panel--wide">
+        <header class="modal-header">
+          <h2 id="stickers-modal-title">📒 わたしの シールちょう</h2>
+          <div class="sticker-header-pills">
+            <div class="star-wallet-pill">
+              <span>⭐</span>
+              <span id="shop-wallet-stars">0</span>
+              <span>こ</span>
+            </div>
+            <div class="sticker-count-pill">
+              <span id="sticker-collection-count">0 / 48</span>
+            </div>
+          </div>
+          <button class="modal-close-btn" data-close-modal="modal-stickers" type="button" aria-label="とじる">✕</button>
+        </header>
+
+        <div class="modal-tabs" role="tablist">
+          <button class="modal-tab modal-tab--active" data-sticker-tab="normal" type="button">🎁 シールちょう</button>
+          <button class="modal-tab" data-sticker-tab="bought" type="button">💎 かったシール</button>
+          <button class="modal-tab" data-sticker-tab="shop" type="button">🛍️ ほしのおみせ</button>
+          <button class="modal-tab" data-sticker-tab="play" type="button">🎨 シールあそび</button>
+        </div>
+
+        <!-- Tab 1: Normal 48 stickers (+ category filter & milestones) -->
+        <div id="tab-panel-normal" class="modal-tab-panel">
+          <div id="complete-status-bar" class="complete-status-bar">
+            <!-- Dynamically updated -->
+          </div>
+          <div id="normal-filter-pills" class="filter-pills">
+            <button class="filter-pill filter-pill--active" data-cat="all" type="button">ぜんぶ (48)</button>
+            <button class="filter-pill" data-cat="animal" type="button">🐾 どうぶつ</button>
+            <button class="filter-pill" data-cat="sweet" type="button">🍰 おやつ</button>
+            <button class="filter-pill" data-cat="dream" type="button">🌈 ゆめ</button>
+          </div>
+          <div id="sticker-grid" class="sticker-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Bought Stickers Treasure Showcase -->
+        <div id="tab-panel-bought" class="modal-tab-panel hidden">
+          <div class="shop-intro-bar">
+            <span id="bought-summary-text">おみせで かった とくべつな たからもの！</span>
+            <button id="btn-go-shop-from-bought" class="mini-cta-btn" type="button">🛍️ おみせへ いく</button>
+          </div>
+          <div id="bought-showcase-grid" class="sticker-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Star Shop -->
+        <div id="tab-panel-shop" class="modal-tab-panel hidden">
+          <div class="shop-intro-bar">
+            <span>⭐をあつめて とくべつな シールや おともだちを ゲットしよう！</span>
+            <span id="shop-owned-count" class="shop-owned-pill">0 / 29</span>
+          </div>
+          <div id="shop-scroll-area" class="shop-scroll-area">
+            <div id="shop-daily-banner" class="shop-daily-banner">
+              <!-- Daily sale card -->
+            </div>
+            <h3 class="shop-section-title">🎀 とくべつ シール（24しゅるい）</h3>
+            <div id="shop-grid" class="sticker-grid sticker-grid--embedded">
+              <!-- Dynamically populated -->
+            </div>
+            <h3 class="shop-section-title">🧸 おともだち・はいけい（5しゅるい）</h3>
+            <div id="shop-extras-grid" class="sticker-grid sticker-grid--embedded">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Sticker Play Canvas -->
+        <div id="tab-panel-play" class="modal-tab-panel hidden">
+          <div class="canvas-toolbar">
+            <div id="canvas-bg-pills" class="canvas-bg-pills">
+              <!-- Dynamically populated -->
+            </div>
+            <div class="canvas-actions">
+              <button id="btn-canvas-undo" class="canvas-tool-btn" type="button">↩️ もどす</button>
+              <button id="btn-canvas-clear" class="canvas-tool-btn canvas-tool-btn--danger" type="button">🗑️ けす</button>
+            </div>
+          </div>
+          <div id="sticker-play-stage" class="sticker-play-stage sticker-play-stage--meadow">
+            <div class="stage-hint-label">したの シールを えらんで、ここを タップして はってね！</div>
+          </div>
+          <div id="canvas-tray" class="canvas-tray">
+            <!-- Owned stickers to stamp onto stage -->
+          </div>
+        </div>
+
+        <!-- Shop Purchase Celebration Overlay -->
+        <div id="shop-buy-toast" class="shop-buy-toast hidden" aria-live="polite">
+          <div class="shop-buy-card">
+            <div class="shop-buy-emoji" id="shop-buy-emoji">💎</div>
+            <div class="shop-buy-title" id="shop-buy-title">かったよ！</div>
+            <div class="shop-buy-name" id="shop-buy-name">にじいろ ほうせき</div>
+            <div class="shop-buy-actions">
+              <button id="btn-toast-view-bought" class="big-cta big-cta--secondary" type="button">💎 かったシールを みる</button>
+              <button id="btn-toast-close" class="big-cta big-cta--primary" type="button">やったね！</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PARENT SETTINGS MODAL ==================== -->
+    <div id="modal-settings" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-backdrop" data-close-modal="modal-settings"></div>
+      <div class="modal-panel">
+        <header class="modal-header">
+          <h2 id="settings-modal-title">⚙️ おうちのひと せってい</h2>
+          <button class="modal-close-btn" data-close-modal="modal-settings" type="button" aria-label="とじる">✕</button>
+        </header>
+
+        <div class="settings-body">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">1セットの もんだい数</div>
+              <div class="setting-help">5さいのお子さまは「5もん」がちょうどいい長さです</div>
+            </div>
+            <div class="segmented">
+              <button class="seg-btn" data-setting="questionsPerRound" data-value="5" type="button">5もん</button>
+              <button class="seg-btn" data-setting="questionsPerRound" data-value="10" type="button">10もん</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">こたえの 入力ほうほう</div>
+              <div class="setting-help">最初は「えらぶ（4たく）」がおすすめです</div>
+            </div>
+            <div class="segmented">
+              <button class="seg-btn" data-setting="inputMode" data-value="choices" type="button">えらぶ（4たく）</button>
+              <button class="seg-btn" data-setting="inputMode" data-value="numpad" type="button">すうじボタン</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">まなびかた（EISげんり）</div>
+              <div class="setting-help">E(うごかす) → I(5・10のまとまり絵) → S(しき) の順で理解を深めます</div>
+            </div>
+            <div class="segmented">
+              <button class="seg-btn" data-setting="eisMode" data-value="eis" type="button">E+I+S（うごかす）</button>
+              <button class="seg-btn" data-setting="eisMode" data-value="iconic" type="button">I+S（え＋しき）</button>
+              <button class="seg-btn" data-setting="eisMode" data-value="symbolic" type="button">S（しきだけ）</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">ミックスで 出題する計算</div>
+              <div class="setting-help">「いろいろ ミックス！」ボタンで出る計算を選びます</div>
+            </div>
+            <div class="mix-ops-checks">
+              <label class="op-check"><input type="checkbox" data-mix-op="add" checked> たしざん(＋)</label>
+              <label class="op-check"><input type="checkbox" data-mix-op="sub" checked> ひきざん(−)</label>
+              <label class="op-check"><input type="checkbox" data-mix-op="mul"> かけざん(×)</label>
+              <label class="op-check"><input type="checkbox" data-mix-op="div"> わりざん(÷)</label>
+            </div>
+          </div>
+
+          <div class="setting-row setting-row--danger">
+            <div class="setting-info">
+              <div class="setting-label">きろくの リセット</div>
+              <div class="setting-help">あつめたシールと星をさいしょにもどします</div>
+            </div>
+            <button id="btn-reset-progress" class="danger-btn" type="button">リセットする</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// === sound.js ===
+(function () {
+  window.SansuApp = window.SansuApp || {};
+
+  let audioCtx = null;
+  let soundEnabled = true;
+  let voiceEnabled = false;
+
+  const SCALE_FREQS = [
+    523.25, // C5
+    587.33, // D5
+    659.25, // E5
+    698.46, // F5
+    783.99, // G5
+    880.00, // A5
+    987.77, // B5
+    1046.50, // C6
+    1174.66, // D6
+    1318.51  // E6
+  ];
+
+  function getCtx() {
+    if (!audioCtx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        audioCtx = new AudioCtx();
+      }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freq, duration, type = 'sine', startOffset = 0, volume = 0.18) {
+    if (!soundEnabled) return;
+    const ctx = getCtx();
+    if (!ctx) return;
+
+    const now = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function unlock() {
+    getCtx();
+  }
+
+  function playTap() {
+    playTone(620, 0.09, 'triangle', 0, 0.14);
+  }
+
+  function playCount(countIndex) {
+    const idx = Math.max(0, (countIndex - 1) % SCALE_FREQS.length);
+    playTone(SCALE_FREQS[idx], 0.18, 'triangle', 0, 0.18);
+  }
+
+  function playCorrect() {
+    playTone(659.25, 0.14, 'triangle', 0, 0.2);
+    playTone(880.00, 0.28, 'triangle', 0.11, 0.22);
+  }
+
+  function playGentleOops() {
+    playTone(280, 0.16, 'sine', 0, 0.14);
+    playTone(240, 0.2, 'sine', 0.1, 0.12);
+  }
+
+  function playFanfare() {
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((freq, i) => {
+      playTone(freq, i === notes.length - 1 ? 0.45 : 0.16, 'triangle', i * 0.1, 0.2);
+    });
+  }
+
+  function speak(text) {
+    if (!voiceEnabled || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ja-JP';
+      utter.rate = 0.95;
+      utter.pitch = 1.15;
+      window.speechSynthesis.speak(utter);
+    } catch (_) {
+      // Ignore speech synthesis errors on restricted browsers
+    }
+  }
+
+  window.SansuApp.sound = {
+    unlock,
+    setSoundEnabled(val) { soundEnabled = Boolean(val); },
+    isSoundEnabled() { return soundEnabled; },
+    setVoiceEnabled(val) {
+      voiceEnabled = Boolean(val);
+      if (!voiceEnabled && 'speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+    },
+    isVoiceEnabled() { return voiceEnabled; },
+    playTap,
+    playCount,
+    playCorrect,
+    playGentleOops,
+    playFanfare,
+    speak
+  };
+})();
+
+
+// === problems.js ===
+(function () {
+  window.SansuApp = window.SansuApp || {};
+
+  const ITEM_THEMES = [
+    { emoji: '🍎', name: 'りんご' },
+    { emoji: '🍓', name: 'いちご' },
+    { emoji: '🍪', name: 'クッキー' },
+    { emoji: '🍬', name: 'キャンディ' },
+    { emoji: '🍩', name: 'ドーナツ' },
+    { emoji: '⭐', name: 'おほしさま' },
+    { emoji: '🌷', name: 'おはな' },
+    { emoji: '🍊', name: 'みかん' }
+  ];
+
+  const SHARE_ANIMALS = ['🐰', '🐻', '🐱', '🐶', '🐼', '🦊'];
+
+  const OP_META = {
+    add: { symbol: '＋', speechOp: 'たす', className: '' },
+    sub: { symbol: '−', speechOp: 'ひく', className: 'eq-op--sub' },
+    mul: { symbol: '×', speechOp: 'かける', className: 'eq-op--mul' },
+    div: { symbol: '÷', speechOp: 'わる', className: 'eq-op--div' }
+  };
+
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function pickRandom(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function generateChoices(answer, minVal = 1, maxVal = 99) {
+    const set = new Set([answer]);
+    const offsets = [-3, -2, -1, 1, 2, 3, -4, 4, -5, 5];
+
+    let attempts = 0;
+    while (set.size < 4 && attempts < 40) {
+      attempts++;
+      const offset = pickRandom(offsets);
+      const candidate = answer + offset;
+      if (candidate >= minVal && candidate <= maxVal && candidate !== answer) {
+        set.add(candidate);
+      }
+    }
+
+    let fallback = minVal;
+    while (set.size < 4) {
+      if (!set.has(fallback)) set.add(fallback);
+      fallback++;
+    }
+
+    return shuffle(Array.from(set));
+  }
+
+  function buildProblem(op, level) {
+    let a, b, answer;
+
+    if (op === 'add') {
+      if (level === 'easy') {
+        a = randInt(1, 4);
+        b = randInt(1, 5 - a);
+      } else if (level === 'normal') {
+        a = randInt(1, 8);
+        b = randInt(1, 10 - a);
+      } else {
+        a = randInt(2, 9);
+        b = randInt(2, 9);
+      }
+      answer = a + b;
+    } else if (op === 'sub') {
+      if (level === 'easy') {
+        a = randInt(2, 5);
+        b = randInt(1, a - 1);
+      } else if (level === 'normal') {
+        a = randInt(3, 10);
+        b = randInt(1, a - 1);
+      } else {
+        a = randInt(8, 18);
+        b = randInt(2, Math.min(9, a - 1));
+      }
+      answer = a - b;
+    } else if (op === 'mul') {
+      if (level === 'easy') {
+        a = randInt(1, 3);
+        b = randInt(1, 3);
+      } else if (level === 'normal') {
+        a = randInt(1, 5);
+        b = randInt(1, 4);
+      } else {
+        a = randInt(2, 9);
+        b = randInt(2, 9);
+      }
+      answer = a * b;
+    } else {
+      // Division
+      let friends, each;
+      if (level === 'easy') {
+        friends = randInt(2, 3);
+        each = randInt(1, 3);
+      } else if (level === 'normal') {
+        friends = randInt(2, 4);
+        each = randInt(1, 5);
+      } else {
+        friends = randInt(2, 6);
+        each = randInt(2, 9);
+      }
+      a = friends * each;
+      b = friends;
+      answer = each;
+    }
+
+    const theme = pickRandom(ITEM_THEMES);
+    const meta = OP_META[op];
+    const maxChoice = level === 'easy' ? 10 : Math.max(12, answer + 5);
+    const choices = generateChoices(answer, 1, maxChoice);
+
+    return {
+      id: `${op}:${a}:${b}`,
+      op,
+      symbol: meta.symbol,
+      opClass: meta.className,
+      a,
+      b,
+      answer,
+      choices,
+      theme,
+      animals: SHARE_ANIMALS.slice(0, op === 'div' ? b : 0),
+      speechText: `${a} ${meta.speechOp} ${b} は いくつかな？`
+    };
+  }
+
+  function generateSet(opMode, level, count, mixOps) {
+    const allowedMix = (mixOps && mixOps.length > 0) ? mixOps : ['add', 'sub'];
+    const list = [];
+    let lastId = null;
+
+    for (let i = 0; i < count; i++) {
+      const op = opMode === 'mix' ? pickRandom(allowedMix) : opMode;
+      let prob = buildProblem(op, level);
+      let guard = 0;
+      while (prob.id === lastId && guard < 10) {
+        prob = buildProblem(op, level);
+        guard++;
+      }
+      lastId = prob.id;
+      list.push(prob);
+    }
+
+    return list;
+  }
+
+  window.SansuApp.problems = {
+    generateSet
+  };
+})();
+
+
+// === stickers.js ===
+(function () {
+  window.SansuApp = window.SansuApp || {};
+
+  const STORAGE_KEY = 'sansu_land_v1';
+
+  // 48 Game-Reward Stickers across 3 themes
+  const STICKER_CATALOG = [
+    // Animals (16)
+    { id: 'rabbit', emoji: '🐰', name: 'ふわふわ うさぎ', category: 'animal' },
+    { id: 'cat', emoji: '🐱', name: 'おしゃれ ねこちゃん', category: 'animal' },
+    { id: 'bear', emoji: '🐻', name: 'にこにこ くまさん', category: 'animal' },
+    { id: 'panda', emoji: '🐼', name: 'ころころ パンダ', category: 'animal' },
+    { id: 'chick', emoji: '🐣', name: 'ぴよぴよ ひよこ', category: 'animal' },
+    { id: 'dog', emoji: '🐶', name: 'げんきな わんちゃん', category: 'animal' },
+    { id: 'dino', emoji: '🦕', name: 'やさしい きょうりゅう', category: 'animal' },
+    { id: 'penguin', emoji: '🐧', name: 'よちよち ペンギン', category: 'animal' },
+    { id: 'hamster', emoji: '🐹', name: 'ぷくぷく ハムスター', category: 'animal' },
+    { id: 'butterfly', emoji: '🦋', name: 'きらきら ちょうちょ', category: 'animal' },
+    { id: 'dolphin', emoji: '🐬', name: 'すいすい イルカ', category: 'animal' },
+    { id: 'fox', emoji: '🦊', name: 'こんこん きつね', category: 'animal' },
+    { id: 'koala', emoji: '🐨', name: 'のんびり コアラ', category: 'animal' },
+    { id: 'lion', emoji: '🦁', name: 'やさしい ライオン', category: 'animal' },
+    { id: 'frog', emoji: '🐸', name: 'けろけろ かえる', category: 'animal' },
+    { id: 'owl', emoji: '🦉', name: 'ものしり ふくろう', category: 'animal' },
+
+    // Sweets & Fruits (16)
+    { id: 'strawberry', emoji: '🍓', name: 'あまい いちご', category: 'sweet' },
+    { id: 'cake', emoji: '🍰', name: 'いちごの ケーキ', category: 'sweet' },
+    { id: 'icecream', emoji: '🍨', name: 'ひんやり アイス', category: 'sweet' },
+    { id: 'donut', emoji: '🍩', name: 'チョコ ドーナツ', category: 'sweet' },
+    { id: 'pudding', emoji: '🍮', name: 'ぷるぷる プリン', category: 'sweet' },
+    { id: 'cookie', emoji: '🍪', name: 'さくさく クッキー', category: 'sweet' },
+    { id: 'apple', emoji: '🍎', name: 'まっかな りんご', category: 'sweet' },
+    { id: 'peach', emoji: '🍑', name: 'ぷりぷり もも', category: 'sweet' },
+    { id: 'cherry', emoji: '🍒', name: 'ふたご さくらんぼ', category: 'sweet' },
+    { id: 'grape', emoji: '🍇', name: 'つぶつぶ ぶどう', category: 'sweet' },
+    { id: 'melon', emoji: '🍉', name: 'おおきな すいか', category: 'sweet' },
+    { id: 'cupcake', emoji: '🧁', name: 'おめかし カップケーキ', category: 'sweet' },
+    { id: 'choco', emoji: '🍫', name: 'あまい チョコ', category: 'sweet' },
+    { id: 'pancake', emoji: '🥞', name: 'ふわふわ パンケーキ', category: 'sweet' },
+    { id: 'dango', emoji: '🍡', name: 'さんしょく だんご', category: 'sweet' },
+    { id: 'popcorn', emoji: '🍿', name: 'ぽんぽん ポップコーン', category: 'sweet' },
+
+    // Dream & Nature (16)
+    { id: 'unicorn', emoji: '🦄', name: 'ゆめかわ ユニコーン', category: 'dream' },
+    { id: 'ribbon', emoji: '🎀', name: 'ピンクの リボン', category: 'dream' },
+    { id: 'tiara', emoji: '👑', name: 'おひめさま ティアラ', category: 'dream' },
+    { id: 'rainbow', emoji: '🌈', name: 'なないろの にじ', category: 'dream' },
+    { id: 'flower', emoji: '🌸', name: 'さくらの おはな', category: 'dream' },
+    { id: 'star', emoji: '🌟', name: 'ぴかぴか ほし', category: 'dream' },
+    { id: 'rocket', emoji: '🚀', name: 'うちゅう ロケット', category: 'dream' },
+    { id: 'mermaid', emoji: '🧜‍♀️', name: 'にんぎょひめ', category: 'dream' },
+    { id: 'sunflower', emoji: '🌻', name: 'げんきな ひまわり', category: 'dream' },
+    { id: 'clover', emoji: '🍀', name: 'しあわせ クローバー', category: 'dream' },
+    { id: 'balloon', emoji: '🎈', name: 'ふわふわ ふうせん', category: 'dream' },
+    { id: 'carousel', emoji: '🎠', name: 'ゆめの メリーゴーランド', category: 'dream' },
+    { id: 'teddy', emoji: '🧸', name: 'だいすき ぬいぐるみ', category: 'dream' },
+    { id: 'moon', emoji: '🌙', name: 'みかづき さま', category: 'dream' },
+    { id: 'snowman', emoji: '⛄', name: 'にこにこ ゆきだるま', category: 'dream' },
+    { id: 'tulip', emoji: '🌷', name: 'かわいい チューリップ', category: 'dream' }
+  ];
+
+  // 24 Special Star-Shop Stickers (5⭐ -> 150⭐)
+  const SHOP_STICKERS = [
+    { id: 'shop_candy', emoji: '🍭', name: 'ぺろぺろ キャンディ', cost: 5, tier: 'petit' },
+    { id: 'shop_parfait', emoji: '🍧', name: 'きらきら かきごおり', cost: 8, tier: 'petit' },
+    { id: 'shop_bouquet', emoji: '💐', name: 'おはなの たば', cost: 10, tier: 'petit' },
+    { id: 'shop_pretzel', emoji: '🥨', name: 'ハート プレッツェル', cost: 12, tier: 'petit' },
+    { id: 'shop_flamingo', emoji: '🦩', name: 'ピンク フラミンゴ', cost: 15, tier: 'petit' },
+    { id: 'shop_ballet', emoji: '🩰', name: 'バレエの くつ', cost: 15, tier: 'petit' },
+
+    { id: 'shop_swan', emoji: '🦢', name: 'しろい はくちょう', cost: 20, tier: 'rare' },
+    { id: 'shop_dress', emoji: '👗', name: 'プリンセス ドレス', cost: 25, tier: 'rare' },
+    { id: 'shop_heel', emoji: '👠', name: 'ガラスの くつ', cost: 30, tier: 'rare' },
+    { id: 'shop_violin', emoji: '🎻', name: 'おんがく バイオリン', cost: 35, tier: 'rare' },
+    { id: 'shop_ferris', emoji: '🎡', name: 'おおきな かんらんしゃ', cost: 40, tier: 'rare' },
+    { id: 'shop_whale', emoji: '🐳', name: 'うみの おうさまクジラ', cost: 40, tier: 'rare' },
+
+    { id: 'shop_gem', emoji: '💎', name: 'にじいろ ほうせき', cost: 50, tier: 'super' },
+    { id: 'shop_wand', emoji: '🪄', name: 'まほうの ステッキ', cost: 55, tier: 'super' },
+    { id: 'shop_fairy', emoji: '🧚‍♀️', name: 'おはなの ようせい', cost: 60, tier: 'super' },
+    { id: 'shop_castle', emoji: '🏰', name: 'ゆめの おしろ', cost: 70, tier: 'super' },
+    { id: 'shop_dragon', emoji: '🐉', name: 'ほしの ドラゴン', cost: 75, tier: 'super' },
+    { id: 'shop_ufo', emoji: '🛸', name: 'きらきら うちゅうせん', cost: 80, tier: 'super' },
+
+    { id: 'shop_princess', emoji: '👸', name: 'おひめさま', cost: 90, tier: 'legend' },
+    { id: 'shop_shooting', emoji: '🌠', name: 'ねがい ながれぼし', cost: 100, tier: 'legend' },
+    { id: 'shop_crystal', emoji: '🔮', name: 'ふしぎな すいしょう', cost: 110, tier: 'legend' },
+    { id: 'shop_firework', emoji: '🎆', name: 'おおきな はなび', cost: 120, tier: 'legend' },
+    { id: 'shop_angel', emoji: '👼', name: 'しあわせ てんし', cost: 135, tier: 'legend' },
+    { id: 'shop_trophy', emoji: '🏆', name: 'さんすう マスター', cost: 150, tier: 'legend' }
+  ];
+
+  // Extra unlockable buddies & canvas backgrounds purchasable in Star Shop
+  const SHOP_EXTRAS = [
+    { id: 'extra_buddy_fox', kind: 'buddy', emoji: '🦊', name: 'きつねちゃん（おともだち）', buddyName: 'きつねちゃん', cost: 25 },
+    { id: 'extra_buddy_panda', kind: 'buddy', emoji: '🐼', name: 'パンダくん（おともだち）', buddyName: 'パンダくん', cost: 35 },
+    { id: 'extra_buddy_penguin', kind: 'buddy', emoji: '🐧', name: 'ペンギンちゃん（おともだち）', buddyName: 'ペンギンちゃん', cost: 45 },
+    { id: 'extra_bg_park', kind: 'bg', bgId: 'park', emoji: '🎪', name: 'ゆうえんち はいけい', cost: 30 },
+    { id: 'extra_bg_sweets', kind: 'bg', bgId: 'sweets', emoji: '🍭', name: 'おかしのくに はいけい', cost: 60 }
+  ];
+
+  const BUDDIES = [
+    { emoji: '🐰', name: 'うさちゃん' },
+    { emoji: '🐱', name: 'ねこちゃん' },
+    { emoji: '🐻', name: 'くまさん' },
+    { emoji: '🦄', name: 'ユニコーン' },
+    { emoji: '🦕', name: 'きょうりゅう' }
+  ];
+
+  const SECRET_BUDDIES = [
+    { emoji: '🧚‍♀️', name: 'ようせいちゃん' },
+    { emoji: '🧜‍♀️', name: 'にんぎょひめ' }
+  ];
+
+  const CANVAS_BACKGROUNDS = [
+    { id: 'meadow', label: '🌸 おはなばたけ', requiresComplete: false },
+    { id: 'sea', label: '🌊 うみの なか', requiresComplete: false },
+    { id: 'space', label: '🌌 うちゅう', requiresComplete: false },
+    { id: 'park', label: '🎪 ゆうえんち', shopExtraId: 'extra_bg_park' },
+    { id: 'sweets', label: '🍭 おかしのくに', shopExtraId: 'extra_bg_sweets' },
+    { id: 'castle', label: '🏰 ゆめの おしろ', requiresComplete: true }
+  ];
+
+  const MILESTONES = [
+    { count: 10, bonus: 10 },
+    { count: 20, bonus: 20 },
+    { count: 30, bonus: 30 },
+    { count: 48, bonus: 50 }
+  ];
+
+  const DEFAULT_DATA = {
+    stars: 0,
+    totalStars: 0,
+    stickers: {},
+    shopStickers: {},
+    shopExtras: {},
+    claimedMilestones: [],
+    lastPlayDate: '',
+    streakDays: 0,
+    dailyStamps: 0,
+    buddyIndex: 0,
+    canvasBg: 'meadow',
+    canvasPlacements: [],
+    settings: {
+      questionsPerRound: 5,
+      inputMode: 'choices',
+      eisMode: 'eis',
+      mixOps: ['add', 'sub'],
+      soundEnabled: true,
+      voiceEnabled: false
+    }
+  };
+
+  function getTodayKey(dateObj = new Date()) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function getYesterdayKey(dateObj = new Date()) {
+    const prev = new Date(dateObj);
+    prev.setDate(prev.getDate() - 1);
+    return getTodayKey(prev);
+  }
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULT_DATA);
+      const parsed = JSON.parse(raw);
+      const mergedSettings = {
+        ...DEFAULT_DATA.settings,
+        ...(parsed.settings || {})
+      };
+      if (!parsed.settings?.eisMode && parsed.settings?.showVisualByDefault === false) {
+        mergedSettings.eisMode = 'symbolic';
+      }
+      const stars = Number(parsed.stars) || 0;
+      return {
+        stars,
+        totalStars: Number(parsed.totalStars) || stars,
+        stickers: parsed.stickers && typeof parsed.stickers === 'object' ? parsed.stickers : {},
+        shopStickers: parsed.shopStickers && typeof parsed.shopStickers === 'object' ? parsed.shopStickers : {},
+        shopExtras: parsed.shopExtras && typeof parsed.shopExtras === 'object' ? parsed.shopExtras : {},
+        claimedMilestones: Array.isArray(parsed.claimedMilestones) ? parsed.claimedMilestones : [],
+        lastPlayDate: typeof parsed.lastPlayDate === 'string' ? parsed.lastPlayDate : '',
+        streakDays: Number(parsed.streakDays) || 0,
+        dailyStamps: Number(parsed.dailyStamps) || 0,
+        buddyIndex: Number(parsed.buddyIndex) || 0,
+        canvasBg: typeof parsed.canvasBg === 'string' ? parsed.canvasBg : 'meadow',
+        canvasPlacements: Array.isArray(parsed.canvasPlacements) ? parsed.canvasPlacements : [],
+        settings: mergedSettings
+      };
+    } catch (_) {
+      return structuredClone(DEFAULT_DATA);
+    }
+  }
+
+  function saveData(data) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (_) {
+      // Ignore storage quota errors
+    }
+  }
+
+  function isNormalComplete(data) {
+    return STICKER_CATALOG.every((s) => (data.stickers[s.id] || 0) > 0);
+  }
+
+  function getAvailableBuddies(data) {
+    const list = BUDDIES.slice();
+    SHOP_EXTRAS.forEach((ex) => {
+      if (ex.kind === 'buddy' && data.shopExtras[ex.id]) {
+        list.push({ emoji: ex.emoji, name: ex.buddyName });
+      }
+    });
+    if (isNormalComplete(data)) {
+      list.push(...SECRET_BUDDIES);
+    }
+    return list;
+  }
+
+  function getStickerRank(count) {
+    if (!count || count <= 0) return 'locked';
+    if (count === 1) return 'normal';
+    if (count === 2) return 'silver';
+    return 'rainbow';
+  }
+
+  function recordDailyPlay(data, dateObj = new Date()) {
+    const today = getTodayKey(dateObj);
+    if (data.lastPlayDate === today) {
+      return { isFirstToday: false, dailyBonus: 0, streakDays: data.streakDays };
+    }
+    const yesterday = getYesterdayKey(dateObj);
+    data.streakDays = data.lastPlayDate === yesterday ? (data.streakDays || 0) + 1 : 1;
+    data.lastPlayDate = today;
+    data.dailyStamps = (data.dailyStamps || 0) + 1;
+    const dailyBonus = 3;
+    data.stars += dailyBonus;
+    data.totalStars = (data.totalStars || 0) + dailyBonus;
+    return { isFirstToday: true, dailyBonus, streakDays: data.streakDays };
+  }
+
+  function awardSticker(data) {
+    const wasComplete = isNormalComplete(data);
+    const uncollected = STICKER_CATALOG.filter((s) => !data.stickers[s.id]);
+    const needSilver = STICKER_CATALOG.filter((s) => (data.stickers[s.id] || 0) === 1);
+    const needRainbow = STICKER_CATALOG.filter((s) => (data.stickers[s.id] || 0) === 2);
+    const pool = uncollected.length > 0
+      ? uncollected
+      : (needSilver.length > 0 ? needSilver : (needRainbow.length > 0 ? needRainbow : STICKER_CATALOG));
+
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    const prevCount = data.stickers[chosen.id] || 0;
+    const isNew = prevCount === 0;
+    data.stickers[chosen.id] = prevCount + 1;
+
+    // Check milestones (10, 20, 30, 48)
+    const uniqueCount = Object.keys(data.stickers).length;
+    let milestoneHit = null;
+    MILESTONES.forEach((m) => {
+      if (uniqueCount >= m.count && !data.claimedMilestones.includes(m.count)) {
+        data.claimedMilestones.push(m.count);
+        data.stars += m.bonus;
+        data.totalStars = (data.totalStars || 0) + m.bonus;
+        milestoneHit = m;
+      }
+    });
+
+    const justCompleted = !wasComplete && isNormalComplete(data);
+    saveData(data);
+
+    return {
+      sticker: chosen,
+      isNew,
+      newCount: data.stickers[chosen.id],
+      rank: getStickerRank(data.stickers[chosen.id]),
+      justCompleted,
+      milestoneHit
+    };
+  }
+
+  function getDailySaleStickerId(data, dateObj = new Date()) {
+    const candidates = SHOP_STICKERS.filter((s) => !data.shopStickers[s.id] && s.cost >= 8);
+    if (candidates.length === 0) return null;
+    const key = getTodayKey(dateObj);
+    let hash = 0;
+    for (let i = 0; i < key.length; i++) {
+      hash = (hash * 31 + key.charCodeAt(i)) % 100000;
+    }
+    return candidates[hash % candidates.length].id;
+  }
+
+  function getEffectiveShopCost(data, item, dateObj = new Date()) {
+    const saleId = getDailySaleStickerId(data, dateObj);
+    const isSale = saleId === item.id;
+    return {
+      isSale,
+      originalCost: item.cost,
+      cost: isSale ? Math.max(1, item.cost - 2) : item.cost
+    };
+  }
+
+  function buyShopSticker(data, stickerId, dateObj = new Date()) {
+    const item = SHOP_STICKERS.find((s) => s.id === stickerId);
+    if (!item) return { ok: false, reason: 'not_found' };
+    if (data.shopStickers[stickerId]) return { ok: false, reason: 'already_owned' };
+
+    const pricing = getEffectiveShopCost(data, item, dateObj);
+    if (data.stars < pricing.cost) {
+      return { ok: false, reason: 'not_enough_stars', missing: pricing.cost - data.stars };
+    }
+
+    data.stars -= pricing.cost;
+    data.shopStickers[stickerId] = true;
+    saveData(data);
+    return { ok: true, item, paid: pricing.cost };
+  }
+
+  function buyShopExtra(data, extraId) {
+    const item = SHOP_EXTRAS.find((s) => s.id === extraId);
+    if (!item) return { ok: false, reason: 'not_found' };
+    if (data.shopExtras[extraId]) return { ok: false, reason: 'already_owned' };
+    if (data.stars < item.cost) {
+      return { ok: false, reason: 'not_enough_stars', missing: item.cost - data.stars };
+    }
+    data.stars -= item.cost;
+    data.shopExtras[extraId] = true;
+    saveData(data);
+    return { ok: true, item };
+  }
+
+  function getOwnedStickersForCanvas(data) {
+    const owned = [];
+    STICKER_CATALOG.forEach((s) => {
+      if ((data.stickers[s.id] || 0) > 0) {
+        owned.push({ id: s.id, emoji: s.emoji, name: s.name });
+      }
+    });
+    SHOP_STICKERS.forEach((s) => {
+      if (data.shopStickers[s.id]) {
+        owned.push({ id: s.id, emoji: s.emoji, name: s.name });
+      }
+    });
+    return owned;
+  }
+
+  function resetData() {
+    const fresh = structuredClone(DEFAULT_DATA);
+    saveData(fresh);
+    return fresh;
+  }
+
+  window.SansuApp.storage = {
+    STICKER_CATALOG,
+    SHOP_STICKERS,
+    SHOP_EXTRAS,
+    BUDDIES,
+    SECRET_BUDDIES,
+    CANVAS_BACKGROUNDS,
+    MILESTONES,
+    loadData,
+    saveData,
+    isNormalComplete,
+    getAvailableBuddies,
+    getStickerRank,
+    recordDailyPlay,
+    awardSticker,
+    getDailySaleStickerId,
+    getEffectiveShopCost,
+    buyShopSticker,
+    buyShopExtra,
+    getOwnedStickersForCanvas,
+    resetData
+  };
+})();
+
+
+// === app.js ===
+(function () {
+  const { sound, problems, storage } = window.SansuApp;
+
+  const PRAISE_WORDS = ['せいかい！', 'すごいね！', 'やったね！', 'ばっちり！', 'てんさい！'];
+  const BUDDY_HOME_LINES = [
+    'きょうも いっしょに あそぼう！',
+    'どれから やってみる？',
+    'さんすう だいすき！',
+    'シール たくさん あつめようね！'
+  ];
+
+  let appData = storage.loadData();
+  let selectedLevel = 'easy';
+  let currentOpMode = 'add';
+  let currentRound = [];
+  let currentIndex = 0;
+  let currentProblem = null;
+  let showVisual = appData.settings.eisMode !== 'symbolic';
+  let tapCount = 0;
+  let isTransitioning = false;
+  let numpadValue = '';
+  let confettiAnimId = null;
+  let resetArmed = false;
+
+  // EIS interaction state per question
+  let eisState = {
+    addCombined: false,
+    subEaten: 0,
+    mulPlaced: 0,
+    divDealt: 0
+  };
+
+  let activeStickerTab = 'normal';
+  let normalFilterCat = 'all';
+  let selectedPlaySticker = null;
+
+  // Cached DOM references
+  const screens = {
+    home: document.getElementById('screen-home'),
+    game: document.getElementById('screen-game'),
+    result: document.getElementById('screen-result')
+  };
+
+  const els = {
+    homeBuddyEmoji: document.getElementById('home-buddy-emoji'),
+    homeBuddyName: document.getElementById('home-buddy-name'),
+    heroBuddyEmoji: document.getElementById('hero-buddy-emoji'),
+    heroBuddyTap: document.getElementById('hero-buddy-tap'),
+    heroSpeech: document.getElementById('hero-speech'),
+    statStars: document.getElementById('stat-stars'),
+    statStreak: document.getElementById('stat-streak'),
+    stickerBadge: document.getElementById('sticker-badge'),
+    btnSoundToggle: document.getElementById('btn-sound-toggle'),
+    soundIcon: document.getElementById('sound-icon'),
+    btnVoiceToggle: document.getElementById('btn-voice-toggle'),
+    voiceIcon: document.getElementById('voice-icon'),
+
+    gameBuddy: document.getElementById('game-buddy'),
+    gameSpeech: document.getElementById('game-speech'),
+    progressStars: document.getElementById('progress-stars'),
+    progressText: document.getElementById('progress-text'),
+    equationDisplay: document.getElementById('equation-display'),
+    visualBoard: document.getElementById('visual-board'),
+    btnToggleVisual: document.getElementById('btn-toggle-visual'),
+    visualToggleText: document.getElementById('visual-toggle-text'),
+    choicesGrid: document.getElementById('choices-grid'),
+    numpadWrap: document.getElementById('numpad-wrap'),
+    numpadInput: document.getElementById('numpad-input'),
+    correctToast: document.getElementById('correct-toast'),
+    correctWord: document.getElementById('correct-word'),
+
+    confettiCanvas: document.getElementById('confetti-canvas'),
+    rewardStickerIcon: document.getElementById('reward-sticker-icon'),
+    rewardStickerName: document.getElementById('reward-sticker-name'),
+    rewardStickerBadge: document.getElementById('reward-sticker-badge'),
+    resultStarsEarned: document.getElementById('result-stars-earned'),
+    resultCompleteBanner: document.getElementById('result-complete-banner'),
+
+    modalStickers: document.getElementById('modal-stickers'),
+    stickerGrid: document.getElementById('sticker-grid'),
+    stickerCollectionCount: document.getElementById('sticker-collection-count'),
+    shopWalletStars: document.getElementById('shop-wallet-stars'),
+    completeStatusBar: document.getElementById('complete-status-bar'),
+    boughtSummaryText: document.getElementById('bought-summary-text'),
+    boughtShowcaseGrid: document.getElementById('bought-showcase-grid'),
+    shopDailyBanner: document.getElementById('shop-daily-banner'),
+    shopGrid: document.getElementById('shop-grid'),
+    shopExtrasGrid: document.getElementById('shop-extras-grid'),
+    shopOwnedCount: document.getElementById('shop-owned-count'),
+    tabPanelNormal: document.getElementById('tab-panel-normal'),
+    tabPanelBought: document.getElementById('tab-panel-bought'),
+    tabPanelShop: document.getElementById('tab-panel-shop'),
+    tabPanelPlay: document.getElementById('tab-panel-play'),
+    canvasBgPills: document.getElementById('canvas-bg-pills'),
+    stickerPlayStage: document.getElementById('sticker-play-stage'),
+    canvasTray: document.getElementById('canvas-tray'),
+    shopBuyToast: document.getElementById('shop-buy-toast'),
+    shopBuyEmoji: document.getElementById('shop-buy-emoji'),
+    shopBuyTitle: document.getElementById('shop-buy-title'),
+    shopBuyName: document.getElementById('shop-buy-name'),
+
+    modalSettings: document.getElementById('modal-settings'),
+    btnResetProgress: document.getElementById('btn-reset-progress')
+  };
+
+  /**
+   * Instantaneous tap handler using pointerdown so iPad Safari never drops
+   * quick taps or introduces click delay.
+   */
+  function bindFastTap(el, handler) {
+    if (!el) return;
+    el.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      el.classList.add('is-pressed');
+      setTimeout(() => el.classList.remove('is-pressed'), 130);
+      handler(e);
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handler(e);
+      }
+    });
+  }
+
+  function getSizeTier(totalCount) {
+    if (totalCount <= 6) return 'xl';
+    if (totalCount <= 10) return 'lg';
+    if (totalCount <= 16) return 'md';
+    return 'compact';
+  }
+
+  function showScreen(name) {
+    stopConfetti();
+    Object.keys(screens).forEach((key) => {
+      screens[key].classList.toggle('screen--active', key === name);
+    });
+  }
+
+  function syncAudioButtons() {
+    sound.setSoundEnabled(appData.settings.soundEnabled);
+    sound.setVoiceEnabled(appData.settings.voiceEnabled);
+
+    els.soundIcon.textContent = appData.settings.soundEnabled ? '🔊' : '🔇';
+    els.btnSoundToggle.classList.toggle('icon-circle-btn--muted', !appData.settings.soundEnabled);
+
+    els.voiceIcon.textContent = appData.settings.voiceEnabled ? '🗣️' : '🤫';
+    els.btnVoiceToggle.classList.toggle('icon-circle-btn--muted', !appData.settings.voiceEnabled);
+  }
+
+  function syncHomeUI() {
+    const buddies = storage.getAvailableBuddies(appData);
+    const buddy = buddies[appData.buddyIndex % buddies.length];
+    els.homeBuddyEmoji.textContent = buddy.emoji;
+    els.homeBuddyName.textContent = buddy.name;
+    els.heroBuddyEmoji.textContent = buddy.emoji;
+    els.gameBuddy.textContent = buddy.emoji;
+
+    els.statStars.textContent = appData.stars;
+    els.statStreak.textContent = `${appData.streakDays || 0}にち`;
+    const uniqueCount = Object.keys(appData.stickers).length + Object.keys(appData.shopStickers).length;
+    els.stickerBadge.textContent = uniqueCount;
+  }
+
+  function syncSettingsUI() {
+    const s = appData.settings;
+    document.querySelectorAll('.seg-btn[data-setting]').forEach((btn) => {
+      const key = btn.dataset.setting;
+      const val = btn.dataset.value;
+      const active = String(s[key]) === val;
+      btn.classList.toggle('seg-btn--active', active);
+    });
+
+    document.querySelectorAll('input[data-mix-op]').forEach((cb) => {
+      cb.checked = s.mixOps.includes(cb.dataset.mixOp);
+    });
+
+    resetArmed = false;
+    els.btnResetProgress.textContent = 'リセットする';
+  }
+
+  function startRound(opMode) {
+    sound.unlock();
+    sound.playTap();
+    currentOpMode = opMode;
+    const count = Number(appData.settings.questionsPerRound) || 5;
+    currentRound = problems.generateSet(opMode, selectedLevel, count, appData.settings.mixOps);
+    currentIndex = 0;
+    showVisual = appData.settings.eisMode !== 'symbolic';
+    showScreen('game');
+    renderCurrentProblem();
+  }
+
+  function renderProgress() {
+    const total = currentRound.length;
+    els.progressText.textContent = `${currentIndex + 1} / ${total}`;
+    els.progressStars.innerHTML = '';
+
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'prog-dot';
+      if (i < currentIndex) {
+        dot.classList.add('prog-dot--done');
+        dot.textContent = '⭐';
+      } else if (i === currentIndex) {
+        dot.classList.add('prog-dot--current');
+      }
+      els.progressStars.appendChild(dot);
+    }
+  }
+
+  function renderEquation(filledAnswer = null) {
+    const p = currentProblem;
+    const blankClass = filledAnswer !== null ? 'eq-blank eq-blank--filled' : 'eq-blank';
+    const blankContent = filledAnswer !== null ? filledAnswer : '？';
+    const useColors = showVisual && (p.op === 'add' || p.op === 'sub');
+    const aClass = useColors ? 'eq-num eq-num--a' : 'eq-num';
+    const bClass = useColors ? 'eq-num eq-num--b' : 'eq-num';
+
+    els.equationDisplay.innerHTML = `
+      <span class="${aClass}">${p.a}</span>
+      <span class="eq-op ${p.opClass}">${p.symbol}</span>
+      <span class="${bClass}">${p.b}</span>
+      <span class="eq-num">＝</span>
+      <span class="${blankClass}">${blankContent}</span>
+    `;
+  }
+
+  function createCounterButton(emoji, sizeTier, options = {}) {
+    const { isEaten = false, groupTint = '', onTap = null } = options;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `counter-item counter-item--${sizeTier}`;
+    if (groupTint) btn.classList.add(groupTint);
+    if (isEaten) {
+      btn.classList.add('counter-item--eaten');
+      btn.disabled = true;
+      btn.setAttribute('aria-label', 'たべちゃった');
+    } else {
+      btn.setAttribute('aria-label', 'かぞえる');
+      bindFastTap(btn, () => {
+        if (onTap) onTap(btn);
+        else handleCounterTap(btn);
+      });
+    }
+    btn.textContent = emoji;
+    return btn;
+  }
+
+  function handleCounterTap(btn) {
+    sound.unlock();
+    if (btn.dataset.counted === '1') {
+      const num = Number(btn.dataset.countNum) || 1;
+      sound.playCount(num);
+      btn.classList.remove('counter-item--counted');
+      void btn.offsetWidth;
+      btn.classList.add('counter-item--counted');
+      return;
+    }
+
+    tapCount++;
+    btn.dataset.counted = '1';
+    btn.dataset.countNum = String(tapCount);
+    btn.classList.add('counter-item--counted');
+
+    const badge = document.createElement('span');
+    badge.className = 'count-badge';
+    badge.textContent = tapCount;
+    btn.appendChild(badge);
+
+    sound.playCount(tapCount);
+
+    if (tapCount === currentProblem.answer) {
+      els.gameSpeech.textContent = `${tapCount}！ こたえが わかったかな？`;
+    } else {
+      els.gameSpeech.textContent = `${tapCount}… つぎは？`;
+    }
+  }
+
+  function buildFiveFrame(totalSlots, items, sizeTier) {
+    const grid = document.createElement('div');
+    grid.className = 'five-frame-grid';
+
+    for (let i = 0; i < totalSlots; i++) {
+      const slot = document.createElement('div');
+      slot.className = `frame-slot frame-slot--${sizeTier}`;
+      if (items[i]) {
+        slot.appendChild(items[i]);
+      }
+      grid.appendChild(slot);
+    }
+    return grid;
+  }
+
+  function renderVisualBoard() {
+    const p = currentProblem;
+    els.visualToggleText.textContent = showVisual ? 'えを かくす' : 'えを みる';
+    renderEquation(null);
+
+    if (!showVisual) {
+      els.visualBoard.classList.add('visual-board--empty');
+      els.visualBoard.innerHTML = '';
+      return;
+    }
+
+    els.visualBoard.classList.remove('visual-board--empty');
+    els.visualBoard.innerHTML = '';
+    tapCount = 0;
+
+    const stage = document.createElement('div');
+    stage.className = 'eis-stage';
+
+    if (p.op === 'add') {
+      const total = p.a + p.b;
+      const sizeTier = getSizeTier(total);
+
+      if (!eisState.addCombined) {
+        // E (Enactive): Two separate color-matched trays ready to combine
+        const splitRow = document.createElement('div');
+        splitRow.className = 'eis-split-row';
+
+        const leftGroup = document.createElement('div');
+        leftGroup.className = 'visual-group visual-group--a';
+        for (let i = 0; i < p.a; i++) {
+          leftGroup.appendChild(createCounterButton(p.theme.emoji, sizeTier, {
+            onTap: () => {
+              sound.unlock();
+              sound.playTap();
+              eisState.addCombined = true;
+              renderVisualBoard();
+              els.gameSpeech.textContent = 'ひとつに まとめたよ！ タップして かぞえよう！';
+            }
+          }));
+        }
+
+        const plusBadge = document.createElement('div');
+        plusBadge.className = 'visual-op-badge';
+        plusBadge.textContent = '＋';
+
+        const rightGroup = document.createElement('div');
+        rightGroup.className = 'visual-group visual-group--b';
+        for (let i = 0; i < p.b; i++) {
+          rightGroup.appendChild(createCounterButton(p.theme.emoji, sizeTier, {
+            onTap: () => {
+              sound.unlock();
+              sound.playTap();
+              eisState.addCombined = true;
+              renderVisualBoard();
+              els.gameSpeech.textContent = 'ひとつに まとめたよ！ タップして かぞえよう！';
+            }
+          }));
+        }
+
+        splitRow.appendChild(leftGroup);
+        splitRow.appendChild(plusBadge);
+        splitRow.appendChild(rightGroup);
+        stage.appendChild(splitRow);
+
+        const actionRow = document.createElement('div');
+        actionRow.className = 'eis-action-row';
+        const combineBtn = document.createElement('button');
+        combineBtn.type = 'button';
+        combineBtn.className = 'eis-action-btn';
+        combineBtn.innerHTML = '<span>👉</span><span>ひとつに あつめる！</span>';
+        bindFastTap(combineBtn, () => {
+          sound.unlock();
+          sound.playCount(2);
+          eisState.addCombined = true;
+          renderVisualBoard();
+          els.gameSpeech.textContent = '5の まとまりに ならんだよ！ かぞえてね！';
+        });
+        actionRow.appendChild(combineBtn);
+        stage.appendChild(actionRow);
+      } else {
+        // I (Iconic): Structured 5-Frame / 10-Frame grid showing base-5/10 grouping
+        const slotCount = Math.ceil(total / 5) * 5;
+        const items = [];
+        for (let i = 0; i < p.a; i++) {
+          items.push(createCounterButton(p.theme.emoji, sizeTier, { groupTint: 'visual-group--a' }));
+        }
+        for (let i = 0; i < p.b; i++) {
+          items.push(createCounterButton(p.theme.emoji, sizeTier, { groupTint: 'visual-group--b' }));
+        }
+        stage.appendChild(buildFiveFrame(slotCount, items, sizeTier));
+      }
+
+      els.visualBoard.appendChild(stage);
+      return;
+    }
+
+    if (p.op === 'sub') {
+      const sizeTier = getSizeTier(p.a);
+      const slotCount = Math.ceil(p.a / 5) * 5;
+      const remainingToEat = Math.max(0, p.b - eisState.subEaten);
+
+      const items = [];
+      for (let i = 0; i < p.a; i++) {
+        const isEaten = i >= (p.a - eisState.subEaten);
+        items.push(createCounterButton(p.theme.emoji, sizeTier, {
+          isEaten,
+          onTap: (btn) => {
+            sound.unlock();
+            if (eisState.subEaten < p.b) {
+              // E (Enactive): Tap to feed the buddy!
+              eisState.subEaten++;
+              sound.playTap();
+              renderVisualBoard();
+              const leftToEat = p.b - eisState.subEaten;
+              if (leftToEat > 0) {
+                els.gameSpeech.textContent = `パクッ！ あと ${leftToEat}こ たべさせて！`;
+              } else {
+                els.gameSpeech.textContent = 'ごちそうさま！ のこりを かぞえてみよう！';
+              }
+            } else {
+              handleCounterTap(btn);
+            }
+          }
+        }));
+      }
+
+      stage.appendChild(buildFiveFrame(slotCount, items, sizeTier));
+
+      if (remainingToEat > 0) {
+        const actionRow = document.createElement('div');
+        actionRow.className = 'eis-action-row';
+
+        const buddy = storage.BUDDIES[appData.buddyIndex % storage.BUDDIES.length];
+        const hungry = document.createElement('div');
+        hungry.className = 'eis-hungry-pill';
+        hungry.textContent = `${buddy.emoji} あと ${remainingToEat}こ たべさせて！`;
+        actionRow.appendChild(hungry);
+
+        const eatAllBtn = document.createElement('button');
+        eatAllBtn.type = 'button';
+        eatAllBtn.className = 'eis-action-btn';
+        eatAllBtn.innerHTML = '<span>😋</span><span>まとめて たべる！</span>';
+        bindFastTap(eatAllBtn, () => {
+          sound.unlock();
+          sound.playTap();
+          eisState.subEaten = p.b;
+          renderVisualBoard();
+          els.gameSpeech.textContent = 'ごちそうさま！ のこりは いくつかな？';
+        });
+        actionRow.appendChild(eatAllBtn);
+        stage.appendChild(actionRow);
+      }
+
+      els.visualBoard.appendChild(stage);
+      return;
+    }
+
+    if (p.op === 'mul') {
+      const total = p.a * p.b;
+      if (total > 32) {
+        const note = document.createElement('div');
+        note.className = 'visual-sub-note';
+        note.textContent = `${p.theme.emoji} が ${p.a}こずつ、おさら ${p.b}まい ぶん！`;
+        stage.appendChild(note);
+        els.visualBoard.appendChild(stage);
+        return;
+      }
+
+      const sizeTier = getSizeTier(total);
+      const wrap = document.createElement('div');
+      wrap.className = 'groups-wrap';
+
+      for (let plate = 0; plate < p.b; plate++) {
+        const card = document.createElement('div');
+        card.className = 'plate-card';
+
+        const header = document.createElement('div');
+        header.className = 'plate-header';
+        header.textContent = `🍽️ ${plate + 1}さらめ`;
+        card.appendChild(header);
+
+        const items = document.createElement('div');
+        items.className = 'plate-items';
+
+        if (plate < eisState.mulPlaced) {
+          for (let k = 0; k < p.a; k++) {
+            items.appendChild(createCounterButton(p.theme.emoji, sizeTier));
+          }
+        } else {
+          const hint = document.createElement('div');
+          hint.className = 'plate-empty-hint';
+          hint.textContent = `タップで ${p.a}こ のるよ`;
+          items.appendChild(hint);
+          bindFastTap(card, () => {
+            sound.unlock();
+            sound.playCount(eisState.mulPlaced + 1);
+            eisState.mulPlaced++;
+            renderVisualBoard();
+            if (eisState.mulPlaced >= p.b) {
+              els.gameSpeech.textContent = 'ぜんぶ のったよ！ いくつあるか かぞえてね！';
+            }
+          });
+        }
+
+        card.appendChild(items);
+        wrap.appendChild(card);
+      }
+
+      stage.appendChild(wrap);
+
+      if (eisState.mulPlaced < p.b) {
+        const actionRow = document.createElement('div');
+        actionRow.className = 'eis-action-row';
+        const placeBtn = document.createElement('button');
+        placeBtn.type = 'button';
+        placeBtn.className = 'eis-action-btn';
+        placeBtn.innerHTML = `<span>🍽️</span><span>おさらに ${p.a}こずつ のせる！</span>`;
+        bindFastTap(placeBtn, () => {
+          sound.unlock();
+          sound.playCount(eisState.mulPlaced + 1);
+          eisState.mulPlaced++;
+          renderVisualBoard();
+          if (eisState.mulPlaced >= p.b) {
+            els.gameSpeech.textContent = 'ぜんぶ のったよ！ いくつあるか かぞえてね！';
+          }
+        });
+        actionRow.appendChild(placeBtn);
+        stage.appendChild(actionRow);
+      }
+
+      els.visualBoard.appendChild(stage);
+      return;
+    }
+
+    // Division: Enactive round-robin sharing among animal friends
+    const sizeTier = getSizeTier(p.a);
+    const remainingPile = p.a - eisState.divDealt * p.b;
+
+    if (remainingPile > 0) {
+      const pileRow = document.createElement('div');
+      pileRow.className = 'visual-group visual-group--single';
+      for (let i = 0; i < remainingPile; i++) {
+        pileRow.appendChild(createCounterButton(p.theme.emoji, getSizeTier(Math.max(p.a, 8)), {
+          onTap: () => {
+            sound.unlock();
+            sound.playCount(eisState.divDealt + 1);
+            eisState.divDealt++;
+            renderVisualBoard();
+            if (eisState.divDealt >= p.answer) {
+              els.gameSpeech.textContent = 'みんなに くばれたよ！ 1ぴきぶんは いくつ？';
+            }
+          }
+        }));
+      }
+      stage.appendChild(pileRow);
+    }
+
+    const wrap = document.createElement('div');
+    wrap.className = 'groups-wrap';
+
+    for (let f = 0; f < p.b; f++) {
+      const card = document.createElement('div');
+      card.className = 'plate-card plate-card--share';
+      if (eisState.divDealt >= p.answer && f === 0) {
+        card.classList.add('plate-card--highlight');
+      }
+
+      const header = document.createElement('div');
+      header.className = 'plate-header';
+      header.textContent = f === 0 ? `${p.animals[f] || '🐰'} 1ぴきめ` : `${p.animals[f] || '🐻'}`;
+      card.appendChild(header);
+
+      const items = document.createElement('div');
+      items.className = 'plate-items';
+      if (eisState.divDealt === 0) {
+        const emptyHint = document.createElement('div');
+        emptyHint.className = 'plate-empty-hint';
+        emptyHint.textContent = 'まってまーす';
+        items.appendChild(emptyHint);
+      } else {
+        for (let k = 0; k < eisState.divDealt; k++) {
+          items.appendChild(createCounterButton(p.theme.emoji, sizeTier));
+        }
+      }
+      card.appendChild(items);
+      wrap.appendChild(card);
+    }
+
+    stage.appendChild(wrap);
+
+    if (remainingPile > 0) {
+      const actionRow = document.createElement('div');
+      actionRow.className = 'eis-action-row';
+      const dealBtn = document.createElement('button');
+      dealBtn.type = 'button';
+      dealBtn.className = 'eis-action-btn';
+      dealBtn.innerHTML = '<span>🎁</span><span>1こずつ なかよく わける！</span>';
+      bindFastTap(dealBtn, () => {
+        sound.unlock();
+        sound.playCount(eisState.divDealt + 1);
+        eisState.divDealt++;
+        renderVisualBoard();
+        if (eisState.divDealt >= p.answer) {
+          els.gameSpeech.textContent = 'みんな おなじかず！ 1ぴきぶんは いくつ？';
+        }
+      });
+      actionRow.appendChild(dealBtn);
+      stage.appendChild(actionRow);
+    } else {
+      const note = document.createElement('div');
+      note.className = 'visual-sub-note';
+      note.textContent = 'みんな おなじかず！ 1ぴきぶんは いくつ？';
+      stage.appendChild(note);
+    }
+
+    els.visualBoard.appendChild(stage);
+  }
+
+  function renderAnswerControls() {
+    const mode = appData.settings.inputMode;
+    if (mode === 'numpad') {
+      els.choicesGrid.classList.add('hidden');
+      els.numpadWrap.classList.remove('hidden');
+      numpadValue = '';
+      els.numpadInput.textContent = '？';
+    } else {
+      els.numpadWrap.classList.add('hidden');
+      els.choicesGrid.classList.remove('hidden');
+      els.choicesGrid.innerHTML = '';
+
+      currentProblem.choices.forEach((choiceVal, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `choice-btn choice-btn--${idx}`;
+        btn.textContent = choiceVal;
+        bindFastTap(btn, () => handleChoiceAnswer(btn, choiceVal));
+        els.choicesGrid.appendChild(btn);
+      });
+    }
+  }
+
+  function getDefaultPromptText(p) {
+    const isEis = appData.settings.eisMode === 'eis';
+    if (p.op === 'add') {
+      return isEis ? '「ひとつに あつめる！」を おしてみよう！' : 'えを タップして かぞえてね！';
+    }
+    if (p.op === 'sub') {
+      return isEis ? `${p.b}こ タップして たべさせてね！` : 'のこりを タップして かぞえてみよう！';
+    }
+    if (p.op === 'mul') {
+      return isEis ? 'おさらに のせて ぜんぶ かぞえよう！' : 'おさらの なかを ぜんぶ かぞえてね！';
+    }
+    return isEis ? '「1こずつ わける！」を おしてみよう！' : '1ぴきぶんを かぞえてみよう！';
+  }
+
+  function initEisStateForProblem(p) {
+    const isIconicOnly = appData.settings.eisMode === 'iconic';
+    eisState = {
+      addCombined: isIconicOnly,
+      subEaten: isIconicOnly ? p.b : 0,
+      mulPlaced: isIconicOnly ? p.b : 0,
+      divDealt: isIconicOnly ? p.answer : 0
+    };
+  }
+
+  function renderCurrentProblem() {
+    isTransitioning = false;
+    currentProblem = currentRound[currentIndex];
+    initEisStateForProblem(currentProblem);
+    renderProgress();
+    renderVisualBoard();
+    renderAnswerControls();
+
+    els.gameSpeech.textContent = showVisual
+      ? getDefaultPromptText(currentProblem)
+      : 'いくつに なるかな？';
+
+    sound.speak(currentProblem.speechText);
+  }
+
+  function handleChoiceAnswer(btn, value) {
+    if (isTransitioning || btn.disabled) return;
+    sound.unlock();
+
+    if (value === currentProblem.answer) {
+      btn.classList.add('choice-btn--correct');
+      onCorrectAnswer();
+    } else {
+      sound.playGentleOops();
+      btn.classList.add('choice-btn--wrong');
+      btn.disabled = true;
+      onGentleMiss();
+    }
+  }
+
+  function handleNumpadSubmit() {
+    if (isTransitioning || !numpadValue) return;
+    sound.unlock();
+    const num = Number(numpadValue);
+    if (num === currentProblem.answer) {
+      onCorrectAnswer();
+    } else {
+      sound.playGentleOops();
+      els.numpadInput.style.animation = 'gentleWobble 0.35s ease';
+      setTimeout(() => {
+        els.numpadInput.style.animation = '';
+        numpadValue = '';
+        els.numpadInput.textContent = '？';
+      }, 360);
+      onGentleMiss();
+    }
+  }
+
+  function onGentleMiss() {
+    if (!showVisual) {
+      showVisual = true;
+      renderVisualBoard();
+    }
+    els.gameSpeech.textContent = 'おしい！ えを 1・2・3… と かぞえてみよう！';
+  }
+
+  function onCorrectAnswer() {
+    isTransitioning = true;
+    sound.playCorrect();
+    renderEquation(currentProblem.answer);
+
+    const praise = PRAISE_WORDS[Math.floor(Math.random() * PRAISE_WORDS.length)];
+    els.correctWord.textContent = praise;
+    els.correctToast.classList.remove('hidden');
+    els.gameBuddy.classList.add('game-buddy--happy');
+    els.gameSpeech.textContent = praise;
+    sound.speak(praise);
+
+    setTimeout(() => {
+      els.correctToast.classList.add('hidden');
+      els.gameBuddy.classList.remove('game-buddy--happy');
+
+      currentIndex++;
+      if (currentIndex >= currentRound.length) {
+        finishRound();
+      } else {
+        renderCurrentProblem();
+      }
+    }, 1050);
+  }
+
+  function finishRound() {
+    const earned = currentRound.length;
+    appData.stars += earned;
+    appData.totalStars = (appData.totalStars || 0) + earned;
+    const daily = storage.recordDailyPlay(appData);
+    const reward = storage.awardSticker(appData);
+    syncHomeUI();
+
+    els.rewardStickerIcon.textContent = reward.sticker.emoji;
+    els.rewardStickerName.textContent = reward.sticker.name;
+
+    if (reward.isNew) {
+      els.rewardStickerBadge.textContent = 'あたらしい シール！';
+    } else if (reward.newCount === 2) {
+      els.rewardStickerBadge.textContent = '✨ きらきら に しんか！';
+    } else if (reward.newCount === 3) {
+      els.rewardStickerBadge.textContent = '🌈 レインボー に しんか！';
+    } else {
+      els.rewardStickerBadge.textContent = `これで ${reward.newCount}まいめ！`;
+    }
+
+    const bonusParts = [`+${earned} こ`];
+    if (daily.isFirstToday) bonusParts.push(`はなまる +${daily.dailyBonus}`);
+    if (reward.milestoneHit) bonusParts.push(`ごほうび +${reward.milestoneHit.bonus}`);
+    els.resultStarsEarned.textContent = `${bonusParts.join('・')}（いま ⭐${appData.stars}こ）`;
+
+    els.resultCompleteBanner.classList.toggle('hidden', !reward.justCompleted);
+
+    showScreen('result');
+    sound.playFanfare();
+    sound.speak(`すごい！ ぜんぶ できたね！ ${reward.sticker.name} の シールを どうぞ！`);
+    startConfetti();
+  }
+
+  // ==================== CONFETTI ====================
+  function startConfetti() {
+    const canvas = els.confettiCanvas;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ['#FF6B8B', '#FFD15C', '#3ED1B7', '#52A5FF', '#9E7BFF'];
+    const pieces = Array.from({ length: 65 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      w: 8 + Math.random() * 8,
+      h: 6 + Math.random() * 6,
+      vx: (Math.random() - 0.5) * 3,
+      vy: 2.5 + Math.random() * 3.5,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.14,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        if (p.y > canvas.height + 20) {
+          p.y = -20;
+          p.x = Math.random() * canvas.width;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiAnimId = requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  function stopConfetti() {
+    if (confettiAnimId) {
+      cancelAnimationFrame(confettiAnimId);
+      confettiAnimId = null;
+    }
+  }
+
+  // ==================== STICKER BOOK, STAR SHOP & CANVAS ====================
+  function openStickerBook(initialTab = 'normal') {
+    sound.unlock();
+    sound.playTap();
+    activeStickerTab = initialTab;
+    renderStickerModal();
+    els.modalStickers.classList.remove('hidden');
+  }
+
+  function switchStickerTab(tabName) {
+    activeStickerTab = tabName;
+    renderStickerModal();
+  }
+
+  function renderStickerModal() {
+    const collectedNormal = Object.keys(appData.stickers).length;
+    const totalNormal = storage.STICKER_CATALOG.length;
+
+    els.shopWalletStars.textContent = appData.stars;
+    els.stickerCollectionCount.textContent = `${collectedNormal} / ${totalNormal}`;
+
+    document.querySelectorAll('.modal-tab[data-sticker-tab]').forEach((tab) => {
+      tab.classList.toggle('modal-tab--active', tab.dataset.stickerTab === activeStickerTab);
+    });
+
+    els.tabPanelNormal.classList.toggle('hidden', activeStickerTab !== 'normal');
+    els.tabPanelBought.classList.toggle('hidden', activeStickerTab !== 'bought');
+    els.tabPanelShop.classList.toggle('hidden', activeStickerTab !== 'shop');
+    els.tabPanelPlay.classList.toggle('hidden', activeStickerTab !== 'play');
+
+    if (activeStickerTab === 'normal') renderStickerBook();
+    else if (activeStickerTab === 'bought') renderBoughtShowcase();
+    else if (activeStickerTab === 'shop') renderStarShop();
+    else renderPlayCanvas();
+  }
+
+  function renderStickerBook() {
+    const catalog = storage.STICKER_CATALOG;
+    const isComplete = storage.isNormalComplete(appData);
+    const collectedCount = Object.keys(appData.stickers).length;
+    const nextMilestone = storage.MILESTONES.find((m) => collectedCount < m.count);
+
+    els.completeStatusBar.innerHTML = isComplete
+      ? '<span>🏆 48まい コンプリート！ おなじシールで ✨きらきら・🌈レインボー に なるよ！</span>'
+      : `<span>あと ${nextMilestone.count - collectedCount}まいで 🏅ボーナス ⭐+${nextMilestone.bonus}！（48まい コンプで ひみつ解放！）</span>`;
+
+    document.querySelectorAll('.filter-pill[data-cat]').forEach((pill) => {
+      pill.classList.toggle('filter-pill--active', pill.dataset.cat === normalFilterCat);
+    });
+
+    els.stickerGrid.innerHTML = '';
+
+    const visibleList = normalFilterCat === 'all'
+      ? catalog
+      : catalog.filter((s) => s.category === normalFilterCat);
+
+    visibleList.forEach((st) => {
+      const count = appData.stickers[st.id] || 0;
+      const rank = storage.getStickerRank(count);
+      const unlocked = count > 0;
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = `sticker-cell ${unlocked ? 'sticker-cell--unlocked' : 'sticker-cell--locked'}`;
+      if (rank === 'silver') cell.classList.add('sticker-cell--silver');
+      if (rank === 'rainbow') cell.classList.add('sticker-cell--rainbow');
+
+      let rankTag = '';
+      if (rank === 'silver') rankTag = `<span class="sticker-cell-count">✨ きらきら ×${count}</span>`;
+      else if (rank === 'rainbow') rankTag = `<span class="sticker-cell-count">🌈 レインボー ×${count}</span>`;
+
+      cell.innerHTML = `
+        <span class="sticker-cell-emoji">${st.emoji}</span>
+        <span class="sticker-cell-name">${unlocked ? st.name : '？？？'}</span>
+        ${rankTag}
+      `;
+
+      if (unlocked) {
+        cell.addEventListener('click', () => {
+          sound.playCount(Math.floor(Math.random() * 6) + 1);
+          sound.speak(st.name);
+        });
+      }
+
+      els.stickerGrid.appendChild(cell);
+    });
+  }
+
+  function renderBoughtShowcase() {
+    const boughtStickers = storage.SHOP_STICKERS.filter((s) => appData.shopStickers[s.id]);
+    const boughtExtras = storage.SHOP_EXTRAS.filter((ex) => appData.shopExtras[ex.id]);
+    const totalOwned = boughtStickers.length + boughtExtras.length;
+    const totalItems = storage.SHOP_STICKERS.length + storage.SHOP_EXTRAS.length;
+
+    els.boughtSummaryText.textContent = `おみせで かった たからもの：${totalOwned} / ${totalItems} こ`;
+    els.boughtShowcaseGrid.innerHTML = '';
+
+    if (totalOwned === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'complete-status-bar';
+      empty.style.gridColumn = '1 / -1';
+      empty.textContent = 'まだ かった シールは ないよ！「🛍️ ほしのおみせ」で ⭐をつかって 買ってみよう！';
+      els.boughtShowcaseGrid.appendChild(empty);
+      return;
+    }
+
+    boughtStickers.forEach((item) => {
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'sticker-cell sticker-cell--rainbow sticker-cell--unlocked';
+      cell.innerHTML = `
+        <span class="sticker-cell-emoji">${item.emoji}</span>
+        <span class="sticker-cell-name">${item.name}</span>
+        <span class="shop-owned-badge">⭐${item.cost} たからもの</span>
+      `;
+      cell.addEventListener('click', () => {
+        sound.playCount(Math.floor(Math.random() * 6) + 1);
+        sound.speak(item.name);
+      });
+      els.boughtShowcaseGrid.appendChild(cell);
+    });
+
+    boughtExtras.forEach((ex) => {
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'sticker-cell sticker-cell--silver sticker-cell--unlocked';
+      cell.innerHTML = `
+        <span class="sticker-cell-emoji">${ex.emoji}</span>
+        <span class="sticker-cell-name">${ex.name}</span>
+        <span class="shop-owned-badge">解放ずみ！</span>
+      `;
+      cell.addEventListener('click', () => {
+        sound.playCount(Math.floor(Math.random() * 6) + 1);
+        sound.speak(ex.name);
+      });
+      els.boughtShowcaseGrid.appendChild(cell);
+    });
+  }
+
+  function showBuyCelebration(emoji, name) {
+    els.shopBuyEmoji.textContent = emoji;
+    els.shopBuyName.textContent = name;
+    els.shopBuyToast.classList.remove('hidden');
+  }
+
+  function renderStarShop() {
+    const shopList = storage.SHOP_STICKERS;
+    const extrasList = storage.SHOP_EXTRAS;
+    const ownedCount = Object.keys(appData.shopStickers).length + Object.keys(appData.shopExtras).length;
+    const totalShopCount = shopList.length + extrasList.length;
+    els.shopOwnedCount.textContent = `${ownedCount} / ${totalShopCount}`;
+
+    // Daily Sale Banner
+    const saleId = storage.getDailySaleStickerId(appData);
+    const saleItem = shopList.find((s) => s.id === saleId);
+    if (saleItem) {
+      const pricing = storage.getEffectiveShopCost(appData, saleItem);
+      const canBuySale = appData.stars >= pricing.cost;
+      const missingSale = Math.max(0, pricing.cost - appData.stars);
+      els.shopDailyBanner.classList.remove('hidden');
+      els.shopDailyBanner.innerHTML = `
+        <div class="shop-daily-info">
+          <span class="shop-daily-emoji">${saleItem.emoji}</span>
+          <div>
+            <span class="shop-daily-tag">🌟 きょうの おトク（⭐2わりびき！）</span>
+            <div class="shop-daily-name">${saleItem.name}：⭐${pricing.originalCost} → ⭐${pricing.cost}</div>
+          </div>
+        </div>
+        <button id="btn-buy-daily-sale" class="shop-buy-btn ${canBuySale ? '' : 'shop-buy-btn--short'}" type="button">
+          ${canBuySale ? `⭐${pricing.cost}で かう！` : `あと ⭐${missingSale}`}
+        </button>
+      `;
+      document.getElementById('btn-buy-daily-sale').addEventListener('click', () => {
+        const res = storage.buyShopSticker(appData, saleItem.id);
+        if (res.ok) {
+          sound.playFanfare();
+          sound.speak(`${saleItem.name} を かったよ！`);
+          syncHomeUI();
+          renderStickerModal();
+          showBuyCelebration(saleItem.emoji, saleItem.name);
+        } else {
+          sound.playGentleOops();
+          sound.speak(`あと ${res.missing}こ ほしを あつめよう！`);
+        }
+      });
+    } else {
+      els.shopDailyBanner.classList.add('hidden');
+      els.shopDailyBanner.innerHTML = '';
+    }
+
+    const tierLabels = { petit: 'プチ', rare: 'レア', super: 'スーパー', legend: 'でんせつ' };
+    els.shopGrid.innerHTML = '';
+
+    shopList.forEach((item) => {
+      const owned = Boolean(appData.shopStickers[item.id]);
+      const pricing = storage.getEffectiveShopCost(appData, item);
+      const canBuy = !owned && appData.stars >= pricing.cost;
+      const missing = Math.max(0, pricing.cost - appData.stars);
+
+      const cell = document.createElement('div');
+      cell.className = `sticker-cell ${owned ? 'sticker-cell--rainbow sticker-cell--unlocked' : 'sticker-cell--shop-locked'}`;
+
+      const actionHtml = owned
+        ? '<span class="shop-owned-badge">もってるよ！</span>'
+        : canBuy
+          ? `<button class="shop-buy-btn" type="button">⭐${pricing.cost}で かう！</button>`
+          : `<button class="shop-buy-btn shop-buy-btn--short" type="button">⭐${pricing.cost}（あと${missing}）</button>`;
+
+      cell.innerHTML = `
+        <span class="shop-tier-tag shop-tier-tag--${item.tier}">${tierLabels[item.tier]}${pricing.isSale && !owned ? ' 🏷️おトク' : ''}</span>
+        <span class="sticker-cell-emoji">${item.emoji}</span>
+        <span class="sticker-cell-name">${item.name}</span>
+        ${actionHtml}
+      `;
+
+      const buyBtn = cell.querySelector('.shop-buy-btn');
+      if (buyBtn) {
+        buyBtn.addEventListener('click', () => {
+          const res = storage.buyShopSticker(appData, item.id);
+          if (res.ok) {
+            sound.playFanfare();
+            sound.speak(`${item.name} を かったよ！`);
+            syncHomeUI();
+            renderStickerModal();
+            showBuyCelebration(item.emoji, item.name);
+          } else {
+            sound.playGentleOops();
+            sound.speak(`あと ${res.missing}こ ほしを あつめよう！`);
+          }
+        });
+      }
+
+      els.shopGrid.appendChild(cell);
+    });
+
+    // Shop Extras (Buddies & Backgrounds)
+    els.shopExtrasGrid.innerHTML = '';
+    extrasList.forEach((ex) => {
+      const owned = Boolean(appData.shopExtras[ex.id]);
+      const canBuy = !owned && appData.stars >= ex.cost;
+      const missing = Math.max(0, ex.cost - appData.stars);
+
+      const cell = document.createElement('div');
+      cell.className = `sticker-cell ${owned ? 'sticker-cell--silver sticker-cell--unlocked' : 'sticker-cell--shop-locked'}`;
+      const actionHtml = owned
+        ? '<span class="shop-owned-badge">解放ずみ！</span>'
+        : canBuy
+          ? `<button class="shop-buy-btn" type="button">⭐${ex.cost}で かう！</button>`
+          : `<button class="shop-buy-btn shop-buy-btn--short" type="button">⭐${ex.cost}（あと${missing}）</button>`;
+
+      cell.innerHTML = `
+        <span class="shop-tier-tag shop-tier-tag--super">${ex.kind === 'buddy' ? 'おともだち' : 'はいけい'}</span>
+        <span class="sticker-cell-emoji">${ex.emoji}</span>
+        <span class="sticker-cell-name">${ex.name}</span>
+        ${actionHtml}
+      `;
+
+      const buyBtn = cell.querySelector('.shop-buy-btn');
+      if (buyBtn) {
+        buyBtn.addEventListener('click', () => {
+          const res = storage.buyShopExtra(appData, ex.id);
+          if (res.ok) {
+            sound.playFanfare();
+            sound.speak(`${ex.name} を かったよ！`);
+            syncHomeUI();
+            renderStickerModal();
+            showBuyCelebration(ex.emoji, ex.name);
+          } else {
+            sound.playGentleOops();
+            sound.speak(`あと ${res.missing}こ ほしを あつめよう！`);
+          }
+        });
+      }
+      els.shopExtrasGrid.appendChild(cell);
+    });
+  }
+
+  function renderPlayCanvas() {
+    const complete = storage.isNormalComplete(appData);
+    els.canvasBgPills.innerHTML = '';
+
+    storage.CANVAS_BACKGROUNDS.forEach((bg) => {
+      const lockedByComplete = bg.requiresComplete && !complete;
+      const lockedByShop = bg.shopExtraId && !appData.shopExtras[bg.shopExtraId];
+      const locked = lockedByComplete || lockedByShop;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'canvas-bg-pill';
+      if (appData.canvasBg === bg.id) btn.classList.add('canvas-bg-pill--active');
+      if (locked) btn.classList.add('canvas-bg-pill--locked');
+      btn.textContent = locked ? `🔒 ${bg.label}` : bg.label;
+
+      btn.addEventListener('click', () => {
+        if (locked) {
+          sound.playGentleOops();
+          return;
+        }
+        sound.playTap();
+        appData.canvasBg = bg.id;
+        storage.saveData(appData);
+        renderPlayCanvas();
+      });
+      els.canvasBgPills.appendChild(btn);
+    });
+
+    els.stickerPlayStage.className = `sticker-play-stage sticker-play-stage--${appData.canvasBg}`;
+    els.stickerPlayStage.innerHTML = '';
+
+    if (appData.canvasPlacements.length === 0) {
+      const hint = document.createElement('div');
+      hint.className = 'stage-hint-label';
+      hint.textContent = 'したの シールを えらんで、ここを タップして はってね！';
+      els.stickerPlayStage.appendChild(hint);
+    }
+
+    appData.canvasPlacements.forEach((p, idx) => {
+      const node = document.createElement('div');
+      node.className = 'placed-sticker';
+      node.textContent = p.emoji;
+      node.style.left = `${p.x}%`;
+      node.style.top = `${p.y}%`;
+
+      let dragging = false;
+      node.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        dragging = true;
+        node.setPointerCapture(e.pointerId);
+        sound.playTap();
+      });
+      node.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const rect = els.stickerPlayStage.getBoundingClientRect();
+        const nx = Math.max(6, Math.min(94, ((e.clientX - rect.left) / rect.width) * 100));
+        const ny = Math.max(10, Math.min(90, ((e.clientY - rect.top) / rect.height) * 100));
+        node.style.left = `${nx}%`;
+        node.style.top = `${ny}%`;
+        appData.canvasPlacements[idx].x = nx;
+        appData.canvasPlacements[idx].y = ny;
+      });
+      node.addEventListener('pointerup', () => {
+        if (dragging) {
+          dragging = false;
+          storage.saveData(appData);
+        }
+      });
+
+      els.stickerPlayStage.appendChild(node);
+    });
+
+    // Owned tray
+    const owned = storage.getOwnedStickersForCanvas(appData);
+    els.canvasTray.innerHTML = '';
+    if (owned.length === 0) {
+      els.canvasTray.textContent = 'まだ シールが ないよ！ 1ゲーム あそんで シールを もらおう！';
+      return;
+    }
+
+    if (!selectedPlaySticker || !owned.some((s) => s.id === selectedPlaySticker.id)) {
+      selectedPlaySticker = owned[0];
+    }
+
+    owned.forEach((st) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tray-sticker-btn';
+      if (selectedPlaySticker && selectedPlaySticker.id === st.id) {
+        btn.classList.add('tray-sticker-btn--selected');
+      }
+      btn.textContent = st.emoji;
+      btn.addEventListener('click', () => {
+        sound.playTap();
+        selectedPlaySticker = st;
+        renderPlayCanvas();
+      });
+      els.canvasTray.appendChild(btn);
+    });
+  }
+
+  // ==================== EVENT LISTENERS ====================
+  function bindEvents() {
+    bindFastTap(document.getElementById('btn-buddy-switch'), () => {
+      sound.unlock();
+      sound.playTap();
+      const buddies = storage.getAvailableBuddies(appData);
+      appData.buddyIndex = (appData.buddyIndex + 1) % buddies.length;
+      storage.saveData(appData);
+      syncHomeUI();
+      const buddy = buddies[appData.buddyIndex];
+      els.heroSpeech.textContent = `${buddy.name} に かえたよ！`;
+    });
+
+    bindFastTap(els.heroBuddyTap, () => {
+      sound.unlock();
+      sound.playCount(Math.floor(Math.random() * 5) + 1);
+      const line = BUDDY_HOME_LINES[Math.floor(Math.random() * BUDDY_HOME_LINES.length)];
+      els.heroSpeech.textContent = line;
+      sound.speak(line);
+    });
+
+    bindFastTap(els.btnSoundToggle, () => {
+      sound.unlock();
+      appData.settings.soundEnabled = !appData.settings.soundEnabled;
+      storage.saveData(appData);
+      syncAudioButtons();
+      if (appData.settings.soundEnabled) sound.playTap();
+    });
+
+    bindFastTap(els.btnVoiceToggle, () => {
+      sound.unlock();
+      appData.settings.voiceEnabled = !appData.settings.voiceEnabled;
+      storage.saveData(appData);
+      syncAudioButtons();
+      sound.playTap();
+      if (appData.settings.voiceEnabled) {
+        sound.speak('こえで よみあげるよ！');
+      }
+    });
+
+    document.querySelectorAll('.level-chip').forEach((chip) => {
+      bindFastTap(chip, () => {
+        sound.unlock();
+        sound.playTap();
+        selectedLevel = chip.dataset.level;
+        document.querySelectorAll('.level-chip').forEach((c) => {
+          c.classList.toggle('level-chip--active', c === chip);
+        });
+      });
+    });
+
+    document.querySelectorAll('.mode-card[data-op]').forEach((card) => {
+      bindFastTap(card, () => startRound(card.dataset.op));
+    });
+    bindFastTap(document.getElementById('btn-start-mix'), () => startRound('mix'));
+
+    bindFastTap(document.getElementById('btn-back-home'), () => {
+      sound.playTap();
+      showScreen('home');
+    });
+
+    bindFastTap(document.getElementById('btn-read-problem'), () => {
+      sound.unlock();
+      sound.playTap();
+      if (currentProblem) {
+        const prev = appData.settings.voiceEnabled;
+        sound.setVoiceEnabled(true);
+        sound.speak(currentProblem.speechText);
+        if (!prev) {
+          setTimeout(() => sound.setVoiceEnabled(false), 1200);
+        }
+      }
+    });
+
+    bindFastTap(els.btnToggleVisual, () => {
+      sound.unlock();
+      sound.playTap();
+      showVisual = !showVisual;
+      renderVisualBoard();
+    });
+
+    document.querySelectorAll('.numpad-key').forEach((key) => {
+      bindFastTap(key, () => {
+        if (isTransitioning) return;
+        sound.unlock();
+        sound.playTap();
+        const digit = key.dataset.num;
+        if (numpadValue.length >= 2) return;
+        if (numpadValue === '0') numpadValue = digit;
+        else numpadValue += digit;
+        els.numpadInput.textContent = numpadValue;
+      });
+    });
+
+    bindFastTap(document.getElementById('btn-numpad-clear'), () => {
+      sound.playTap();
+      numpadValue = '';
+      els.numpadInput.textContent = '？';
+    });
+
+    bindFastTap(document.getElementById('btn-numpad-submit'), handleNumpadSubmit);
+
+    bindFastTap(document.getElementById('btn-play-again'), () => startRound(currentOpMode));
+    bindFastTap(document.getElementById('btn-result-stickers'), () => openStickerBook('normal'));
+    bindFastTap(document.getElementById('btn-result-home'), () => {
+      sound.playTap();
+      showScreen('home');
+    });
+
+    bindFastTap(document.getElementById('btn-open-shop'), () => openStickerBook('shop'));
+    bindFastTap(document.getElementById('btn-open-stickers'), () => openStickerBook('normal'));
+
+    document.querySelectorAll('.modal-tab[data-sticker-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        sound.playTap();
+        switchStickerTab(tab.dataset.stickerTab);
+      });
+    });
+
+    document.querySelectorAll('.filter-pill[data-cat]').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        sound.playTap();
+        normalFilterCat = pill.dataset.cat;
+        renderStickerBook();
+      });
+    });
+
+    document.getElementById('btn-go-shop-from-bought').addEventListener('click', () => {
+      sound.playTap();
+      switchStickerTab('shop');
+    });
+
+    document.getElementById('btn-toast-view-bought').addEventListener('click', () => {
+      sound.playTap();
+      els.shopBuyToast.classList.add('hidden');
+      switchStickerTab('bought');
+    });
+
+    document.getElementById('btn-toast-close').addEventListener('click', () => {
+      sound.playTap();
+      els.shopBuyToast.classList.add('hidden');
+    });
+
+    els.stickerPlayStage.addEventListener('pointerdown', (e) => {
+      if (e.target !== els.stickerPlayStage) return;
+      if (!selectedPlaySticker) return;
+      const rect = els.stickerPlayStage.getBoundingClientRect();
+      const x = Math.max(6, Math.min(94, ((e.clientX - rect.left) / rect.width) * 100));
+      const y = Math.max(10, Math.min(90, ((e.clientY - rect.top) / rect.height) * 100));
+      appData.canvasPlacements.push({
+        id: selectedPlaySticker.id,
+        emoji: selectedPlaySticker.emoji,
+        x,
+        y
+      });
+      storage.saveData(appData);
+      sound.playCount(Math.min(10, appData.canvasPlacements.length));
+      renderPlayCanvas();
+    });
+
+    document.getElementById('btn-canvas-undo').addEventListener('click', () => {
+      sound.playTap();
+      if (appData.canvasPlacements.length > 0) {
+        appData.canvasPlacements.pop();
+        storage.saveData(appData);
+        renderPlayCanvas();
+      }
+    });
+
+    document.getElementById('btn-canvas-clear').addEventListener('click', () => {
+      sound.playTap();
+      appData.canvasPlacements = [];
+      storage.saveData(appData);
+      renderPlayCanvas();
+    });
+    bindFastTap(document.getElementById('btn-open-settings'), () => {
+      sound.playTap();
+      syncSettingsUI();
+      els.modalSettings.classList.remove('hidden');
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach((el) => {
+      el.addEventListener('click', () => {
+        sound.playTap();
+        document.getElementById(el.dataset.closeModal).classList.add('hidden');
+      });
+    });
+
+    // Parent Settings controls (inside scrollable modal, keep click)
+    document.querySelectorAll('.seg-btn[data-setting]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sound.playTap();
+        const key = btn.dataset.setting;
+        let val = btn.dataset.value;
+        if (val === '5' || val === '10') val = Number(val);
+
+        appData.settings[key] = val;
+        if (key === 'eisMode') {
+          showVisual = val !== 'symbolic';
+        }
+        storage.saveData(appData);
+        syncSettingsUI();
+      });
+    });
+
+    document.querySelectorAll('input[data-mix-op]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const checked = Array.from(document.querySelectorAll('input[data-mix-op]:checked'))
+          .map((input) => input.dataset.mixOp);
+        if (checked.length === 0) {
+          cb.checked = true;
+          return;
+        }
+        appData.settings.mixOps = checked;
+        storage.saveData(appData);
+      });
+    });
+
+    els.btnResetProgress.addEventListener('click', () => {
+      if (!resetArmed) {
+        resetArmed = true;
+        els.btnResetProgress.textContent = 'ほんとうに けす？（もう1かいおす）';
+        return;
+      }
+      appData = storage.resetData();
+      syncAudioButtons();
+      syncHomeUI();
+      syncSettingsUI();
+      els.modalSettings.classList.add('hidden');
+    });
+  }
+
+  // Initialize
+  syncAudioButtons();
+  syncHomeUI();
+  syncSettingsUI();
+  bindEvents();
+})();
+
+  </script>
+</body>
+</html>
